@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>18 — JSON</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">18 / 18 — JSON</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 18</p>
+  <h1><em>JSON</em></h1>
+  <p class="summary">JSON (JavaScript Object Notation) is a text format for storing and transporting data. It looks like a JavaScript object, but all keys must be in double quotes. JSON.stringify() converts JS → JSON string. JSON.parse() converts JSON string → JS object.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">JSON.stringify() — JS Object → String</p>
+  <div class="card-full">
+    <pre><span class="kw">const</span> user = { name: <span class="str">"Ana"</span>, age: <span class="num">25</span>, hobbies: [<span class="str">"coding"</span>] };
+<span class="fn">JSON</span>.<span class="fn">stringify</span>(user);         <span class="cmt">// compact</span>
+<span class="fn">JSON</span>.<span class="fn">stringify</span>(user, <span class="kw">null</span>, <span class="num">2</span>); <span class="cmt">// pretty (2-space indent)</span></pre>
+    <button onclick="runStringify()">▶ Run stringify()</button>
+    <div class="output" id="out-str">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">JSON.parse() — String → JS Object</p>
+  <div class="card-full">
+    <pre><span class="kw">const</span> jsonStr = <span class="str">'{"name":"Bob","age":30}'</span>;
+<span class="kw">const</span> obj = <span class="fn">JSON</span>.<span class="fn">parse</span>(jsonStr);
+obj.name; <span class="cmt">// "Bob"</span></pre>
+    <button onclick="runParse()">▶ Run parse()</button>
+    <div class="output" id="out-parse">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Live Playground</p>
+  <div class="card-full">
+    <h3>Paste any JS object or JSON string below</h3>
+    <textarea id="json-input" rows="6" placeholder='{"name": "Ana", "age": 25, "active": true}' style="width:100%;background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:.8rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.75rem;resize:vertical;margin-bottom:.6rem;line-height:1.6;">{"name": "Ana", "age": 25, "hobbies": ["coding", "reading"], "address": {"city": "São Paulo"}}</textarea>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+      <button onclick="parseInput()">▶ Parse JSON → JS object</button>
+      <button class="secondary" onclick="prettifyInput()">✦ Prettify</button>
+      <button class="secondary" onclick="minifyInput()">⊟ Minify</button>
+    </div>
+    <div class="output" id="out-play">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Error Handling & Deep Clone</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Error Handling</span></div>
+      <div class="card-body">
+        <pre><span class="kw">try</span> {
+  <span class="fn">JSON</span>.<span class="fn">parse</span>(<span class="str">"{ name: Ana }"</span>);
+} <span class="kw">catch</span> (e) {
+  <span class="fn">console</span>.<span class="fn">error</span>(e.message);
+}</pre>
+        <button onclick="runError()">▶ Parse invalid JSON</button>
+        <div class="output" id="out-err">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Deep Clone trick</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> copy =
+  <span class="fn">JSON</span>.<span class="fn">parse</span>(
+    <span class="fn">JSON</span>.<span class="fn">stringify</span>(original)
+  );
+<span class="cmt">// ⚠ loses functions & Dates</span></pre>
+        <button onclick="runClone()">▶ Deep clone demo</button>
+        <div class="output" id="out-clone">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function runStringify() {
+    const user = { name: "Ana", age: 25, hobbies: ["coding", "reading"], active: true };
+    const compact = JSON.stringify(user);
+    const pretty = JSON.stringify(user, null, 2);
+    document.getElementById('out-str').textContent =
+      `Compact:\n${compact}\n\nPretty (indent=2):\n${pretty}`;
+  }
+  function runParse() {
+    const jsonStr = '{"name":"Bob","age":30,"active":false,"scores":[98,87,95]}';
+    const obj = JSON.parse(jsonStr);
+    document.getElementById('out-parse').textContent =
+      `Input:  '${jsonStr}'\n\nAfter parse:\nobj.name    → "${obj.name}"\nobj.age     → ${obj.age}\nobj.active  → ${obj.active}\nobj.scores  → [${obj.scores}]\ntypeof obj  → "${typeof obj}"`;
+  }
+  function parseInput() {
+    try {
+      const input = document.getElementById('json-input').value.trim();
+      const obj = JSON.parse(input);
+      const keys = Object.keys(obj);
+      document.getElementById('out-play').textContent =
+        `✔ Valid JSON!\n\nKeys found: [${keys.map(k=>`"${k}"`).join(', ')}]\n\nValues:\n${keys.map(k=>`  ${k}: ${JSON.stringify(obj[k])}`).join('\n')}`;
+    } catch(e) {
+      document.getElementById('out-play').textContent = `✖ Invalid JSON:\n${e.message}`;
+    }
+  }
+  function prettifyInput() {
+    try {
+      const obj = JSON.parse(document.getElementById('json-input').value);
+      document.getElementById('json-input').value = JSON.stringify(obj, null, 2);
+      document.getElementById('out-play').textContent = '✔ Prettified!';
+    } catch(e) {
+      document.getElementById('out-play').textContent = `✖ ${e.message}`;
+    }
+  }
+  function minifyInput() {
+    try {
+      const obj = JSON.parse(document.getElementById('json-input').value);
+      document.getElementById('json-input').value = JSON.stringify(obj);
+      document.getElementById('out-play').textContent = '✔ Minified!';
+    } catch(e) {
+      document.getElementById('out-play').textContent = `✖ ${e.message}`;
+    }
+  }
+  function runError() {
+    const invalid = '{ name: Ana }';
+    try {
+      JSON.parse(invalid);
+    } catch(e) {
+      document.getElementById('out-err').textContent =
+        `Input: '${invalid}'\n\n✖ SyntaxError:\n${e.message}\n\nFix: keys and string values must use double quotes:\n'{ "name": "Ana" }'`;
+    }
+  }
+  function runClone() {
+    const original = { a: 1, b: { c: 2 }, d: [3, 4] };
+    const clone = JSON.parse(JSON.stringify(original));
+    clone.b.c = 999;
+    clone.d.push(5);
+    document.getElementById('out-clone').textContent =
+      `Original: ${JSON.stringify(original)}\nClone:    ${JSON.stringify(clone)}\n\n✔ Mutating clone.b.c = 999 did NOT affect original!\n(original.b.c is still ${original.b.c})`;
+  }
+</script>
+</body>
+</html>

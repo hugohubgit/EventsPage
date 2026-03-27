@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>04 — Syntax</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <span>JS NOTES</span>
+  <span class="topic-id">04 / 18 — SYNTAX</span>
+</nav>
+
+<div class="hero">
+  <p class="topic-label">Topic 04</p>
+  <h1>JS <em>Syntax</em></h1>
+  <p class="summary">
+    Syntax is the set of rules that define how JavaScript programs are written and interpreted.
+    Just like grammar in a language, if you break these rules, JavaScript will throw an error.
+    Understanding syntax helps you write code that actually works.
+  </p>
+</div>
+
+<div class="section">
+  <p class="section-title">Core Syntax Rules</p>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-head"><span>Case Sensitivity</span></div>
+      <div class="card-body">
+        <p class="card-desc">JavaScript is case-sensitive. myVar and myvar are two completely different variables.</p>
+        <pre><span class="kw">let</span> myVar = <span class="str">"Hello"</span>;
+<span class="kw">let</span> myvar = <span class="str">"World"</span>;
+<span class="cmt">// These are DIFFERENT variables!</span>
+<span class="fn">console</span>.<span class="fn">log</span>(myVar); <span class="cmt">// "Hello"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(myvar); <span class="cmt">// "World"</span></pre>
+        <button onclick="runCase()">▶ Run</button>
+        <div class="output" id="out-case">–</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Naming Rules</span></div>
+      <div class="card-body">
+        <p class="card-desc">Variable & function names: start with a letter, $, or _. No spaces. No reserved words.</p>
+        <pre><span class="cmt">// ✔ Valid names</span>
+<span class="kw">let</span> firstName = <span class="str">"Ana"</span>;
+<span class="kw">let</span> _private = <span class="num">42</span>;
+<span class="kw">let</span> $price = <span class="num">9.99</span>;
+
+<span class="cmt">// ✖ Invalid names</span>
+<span class="cmt">// let 1name = ...  (starts with number)</span>
+<span class="cmt">// let my-var = ... (hyphens not allowed)</span>
+<span class="cmt">// let let = ...    (reserved keyword)</span></pre>
+        <button onclick="runNaming()">▶ Run valid examples</button>
+        <div class="output" id="out-name">–</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Whitespace & Indentation</span></div>
+      <div class="card-body">
+        <p class="card-desc">JS ignores extra whitespace. Indentation is for humans, not the engine. Use 2 or 4 spaces consistently.</p>
+        <pre><span class="cmt">// All equivalent to JS:</span>
+<span class="kw">let</span> x=<span class="num">5</span>;
+<span class="kw">let</span> x = <span class="num">5</span>;
+<span class="kw">let</span>   x   =   <span class="num">5</span>;</pre>
+        <button onclick="runWhitespace()">▶ Run</button>
+        <div class="output" id="out-white">–</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>camelCase Convention</span></div>
+      <div class="card-body">
+        <p class="card-desc">JavaScript conventionally uses camelCase for variables and functions, PascalCase for classes.</p>
+        <pre><span class="cmt">// camelCase — variables & functions</span>
+<span class="kw">let</span> firstName = <span class="str">"Ana"</span>;
+<span class="kw">function</span> <span class="fn">getUserName</span>() {}
+
+<span class="cmt">// PascalCase — classes</span>
+<span class="kw">class</span> <span class="fn">UserProfile</span> {}
+
+<span class="cmt">// UPPER_SNAKE_CASE — constants</span>
+<span class="kw">const</span> MAX_RETRIES = <span class="num">3</span>;</pre>
+        <button onclick="runConventions()">▶ Run</button>
+        <div class="output" id="out-conv">–</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Strings: Quotes & Template Literals</p>
+  <div class="card-full">
+    <h3>Three ways to write strings</h3>
+    <pre><span class="kw">const</span> a = <span class="str">"Double quotes"</span>;
+<span class="kw">const</span> b = <span class="str">'Single quotes'</span>;
+<span class="kw">const</span> name = <span class="str">"Ana"</span>;
+<span class="kw">const</span> c = <span class="str">`Template literal: Hello, ${name}!`</span>; <span class="cmt">// backticks, supports expressions</span>
+
+<span class="cmt">// Multiline with template literals:</span>
+<span class="kw">const</span> msg = <span class="str">`Line 1
+Line 2
+Line 3`</span>;</pre>
+    <button onclick="runStrings()">▶ Run all string types</button>
+    <div class="output" id="out-str">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Common Syntax Errors</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Missing brackets/braces</span><span style="color:#f04060">Error</span></div>
+      <div class="card-body">
+        <pre><span class="cmt">// ✖ SyntaxError</span>
+<span class="kw">function</span> <span class="fn">greet</span>() {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Hi"</span>)
+<span class="cmt">// missing closing }</span>
+
+<span class="cmt">// ✔ Correct</span>
+<span class="kw">function</span> <span class="fn">greet</span>() {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Hi"</span>);
+}</pre>
+        <button onclick="runErrors()">▶ Show error explanation</button>
+        <div class="output" id="out-err">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Unclosed strings</span><span style="color:#f04060">Error</span></div>
+      <div class="card-body">
+        <pre><span class="cmt">// ✖ SyntaxError — mismatched quotes</span>
+<span class="kw">let</span> name = <span class="str">"Ana'</span>;
+
+<span class="cmt">// ✔ Correct</span>
+<span class="kw">let</span> name = <span class="str">"Ana"</span>;
+<span class="kw">let</span> name2 = <span class="str">'Ana'</span>;</pre>
+        <p class="card-desc">Always open and close with the same type of quote.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function runCase() {
+    let myVar = "Hello";
+    let myvar = "World";
+    document.getElementById('out-case').textContent =
+      'myVar → "' + myVar + '"\nmyvar → "' + myvar + '"\nThey are DIFFERENT variables!';
+  }
+  function runNaming() {
+    let firstName = "Ana";
+    let _private = 42;
+    let $price = 9.99;
+    document.getElementById('out-name').textContent =
+      'firstName = "' + firstName + '"\n_private = ' + _private + '\n$price = ' + $price;
+  }
+  function runWhitespace() {
+    let x = 5;
+    document.getElementById('out-white').textContent =
+      'All three versions of "let x = 5" produce: ' + x + '\nWhitespace is ignored by the JS engine.';
+  }
+  function runConventions() {
+    let firstName = "Ana";
+    const MAX_RETRIES = 3;
+    document.getElementById('out-conv').textContent =
+      'camelCase: firstName = "' + firstName + '"\nUPPER_SNAKE_CASE: MAX_RETRIES = ' + MAX_RETRIES + '\nPascalCase: Used for class names (e.g., UserProfile)';
+  }
+  function runStrings() {
+    const a = "Double quotes";
+    const b = 'Single quotes';
+    const name = "Ana";
+    const c = `Template literal: Hello, ${name}!`;
+    const msg = `Line 1\nLine 2\nLine 3`;
+    document.getElementById('out-str').textContent =
+      a + '\n' + b + '\n' + c + '\n\nMultiline:\n' + msg;
+  }
+  function runErrors() {
+    document.getElementById('out-err').textContent =
+      'Common errors:\n\n✖ Missing } → SyntaxError: Unexpected end of input\n✖ Mismatched quotes → SyntaxError: Invalid string\n✖ Reserved keyword as name → SyntaxError\n\n✔ Fix: Check your brackets, quotes, and names in DevTools (F12)';
+  }
+</script>
+</body>
+</html>

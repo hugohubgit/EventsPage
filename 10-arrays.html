@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>10 — Arrays</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">10 / 18 — ARRAYS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 10</p>
+  <h1>JS <em>Arrays</em></h1>
+  <p class="summary">An array is an ordered list of values. Each value has an index starting at 0. Arrays can hold any type: numbers, strings, objects, even other arrays. They are one of the most used data structures in JavaScript.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Creating & Accessing</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Create & Access</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> fruits = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>];
+fruits[<span class="num">0</span>]    <span class="cmt">// "apple"</span>
+fruits[<span class="num">2</span>]    <span class="cmt">// "cherry"</span>
+fruits.at(-<span class="num">1</span>) <span class="cmt">// "cherry" (last)</span>
+fruits.length <span class="cmt">// 3</span></pre>
+        <button onclick="runAccess()">▶ Run</button>
+        <div class="output" id="out-access">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Add & Remove</span></div>
+      <div class="card-body">
+        <pre>arr.<span class="fn">push</span>(<span class="str">"x"</span>)     <span class="cmt">// add to end</span>
+arr.<span class="fn">pop</span>()        <span class="cmt">// remove from end</span>
+arr.<span class="fn">unshift</span>(<span class="str">"x"</span>) <span class="cmt">// add to start</span>
+arr.<span class="fn">shift</span>()      <span class="cmt">// remove from start</span>
+arr.<span class="fn">splice</span>(<span class="num">1</span>,<span class="num">1</span>)  <span class="cmt">// remove 1 at index 1</span></pre>
+        <button onclick="runMutate()">▶ Step through mutations</button>
+        <div class="output" id="out-mut">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Destructuring & Spread</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> [first, second, ...rest] =
+  [<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>, <span class="str">"d"</span>];
+
+<span class="kw">const</span> merged = [...arr1, ...arr2];</pre>
+        <button onclick="runDestructure()">▶ Run</button>
+        <div class="output" id="out-destr">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Checking & Searching</span></div>
+      <div class="card-body">
+        <pre>Array.<span class="fn">isArray</span>(arr)     <span class="cmt">// true/false</span>
+arr.<span class="fn">includes</span>(<span class="str">"apple"</span>) <span class="cmt">// true/false</span>
+arr.<span class="fn">indexOf</span>(<span class="str">"cherry"</span>) <span class="cmt">// index or -1</span></pre>
+        <button onclick="runSearch()">▶ Run</button>
+        <div class="output" id="out-search">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Live Array Playground</p>
+  <div class="card-full">
+    <h3>Build an array interactively</h3>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem;">
+      <input id="arr-val" placeholder="Value to add" style="flex:1;min-width:120px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="playPush()">push()</button>
+      <button onclick="playUnshift()">unshift()</button>
+      <button class="secondary" onclick="playPop()">pop()</button>
+      <button class="secondary" onclick="playShift()">shift()</button>
+    </div>
+    <div class="output" id="out-play">Array: []\nLength: 0</div>
+  </div>
+</div>
+
+<script>
+  const fruits = ["apple", "banana", "cherry"];
+
+  function runAccess() {
+    document.getElementById('out-access').textContent =
+      `fruits[0]     → "${fruits[0]}"\nfruits[2]     → "${fruits[2]}"\nfruits.at(-1) → "${fruits.at(-1)}"\nfruits.length → ${fruits.length}`;
+  }
+  function runMutate() {
+    const arr = ["a", "b", "c"];
+    const steps = [`Start:   [${arr}]`];
+    arr.push("d"); steps.push(`push("d"): [${arr}]`);
+    arr.pop();     steps.push(`pop():     [${arr}]`);
+    arr.unshift("z"); steps.push(`unshift("z"): [${arr}]`);
+    arr.shift();   steps.push(`shift():   [${arr}]`);
+    arr.splice(1, 1, "X"); steps.push(`splice(1,1,"X"): [${arr}]`);
+    document.getElementById('out-mut').textContent = steps.join('\n');
+  }
+  function runDestructure() {
+    const [first, second, ...rest] = ["a", "b", "c", "d"];
+    const merged = [...[1,2,3], ...[4,5,6]];
+    document.getElementById('out-destr').textContent =
+      `[first, second, ...rest] = ["a","b","c","d"]\nfirst="${first}", second="${second}", rest=[${rest.map(v=>`"${v}"`)}]\n\n[...arr1, ...arr2] → [${merged}]`;
+  }
+  function runSearch() {
+    document.getElementById('out-search').textContent =
+      `Array.isArray(fruits) → ${Array.isArray(fruits)}\nArray.isArray("hi")   → ${Array.isArray("hi")}\nfruits.includes("banana") → ${fruits.includes("banana")}\nfruits.includes("grape")  → ${fruits.includes("grape")}\nfruits.indexOf("cherry")  → ${fruits.indexOf("cherry")}\nfruits.indexOf("grape")   → ${fruits.indexOf("grape")} (not found)`;
+  }
+
+  let playArr = [];
+  function updatePlay() {
+    document.getElementById('out-play').textContent =
+      `Array: [${playArr.map(v => `"${v}"`).join(', ')}]\nLength: ${playArr.length}`;
+  }
+  function playPush() {
+    const v = document.getElementById('arr-val').value.trim();
+    if (v) { playArr.push(v); document.getElementById('arr-val').value = ''; updatePlay(); }
+  }
+  function playUnshift() {
+    const v = document.getElementById('arr-val').value.trim();
+    if (v) { playArr.unshift(v); document.getElementById('arr-val').value = ''; updatePlay(); }
+  }
+  function playPop() { if (playArr.length) { playArr.pop(); updatePlay(); } }
+  function playShift() { if (playArr.length) { playArr.shift(); updatePlay(); } }
+</script>
+</body>
+</html>

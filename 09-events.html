@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>09 — Events</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">09 / 18 — EVENTS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 09</p>
+  <h1>JS <em>Events</em></h1>
+  <p class="summary">Events are actions that happen in the browser — a click, a key press, a form submission. JavaScript listens for these with addEventListener() and responds with a handler function.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Mouse Events</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>click / dblclick</span></div>
+      <div class="card-body">
+        <pre>btn.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () => {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Clicked!"</span>);
+});</pre>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+          <button id="click-btn">Single Click</button>
+          <button id="dbl-btn">Double Click</button>
+        </div>
+        <div class="output" id="out-click">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>mouseover / mouseout</span></div>
+      <div class="card-body">
+        <pre>box.<span class="fn">addEventListener</span>(<span class="str">"mouseover"</span>, e => {
+  e.target.style.background = <span class="str">"gold"</span>;
+});</pre>
+        <div id="hover-box" style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:1rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);cursor:pointer;transition:background .2s,color .2s;margin-bottom:.6rem;">
+          Hover over me!
+        </div>
+        <div class="output" id="out-hover">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Keyboard Events</p>
+  <div class="card-full">
+    <h3>Type something below to see keydown events</h3>
+    <pre>input.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>, e => {
+  <span class="fn">console</span>.<span class="fn">log</span>(e.key, e.code, e.ctrlKey);
+});</pre>
+    <input id="key-input" placeholder="Type here..." style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.6rem .8rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.85rem;margin-bottom:.6rem;outline:none;">
+    <div class="output" id="out-key">Start typing to see keyboard events...</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Form Events</p>
+  <div class="card-full">
+    <h3>input (real-time) vs change (on blur)</h3>
+    <input id="form-input" placeholder="Type to see real-time input event..." style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.6rem .8rem;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.85rem;margin-bottom:.6rem;outline:none;">
+    <div class="output" id="out-form">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Event Object & preventDefault</p>
+  <div class="card-full">
+    <h3>The event object carries useful info</h3>
+    <pre><span class="fn">element</span>.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>(e) {
+  e.<span class="fn">preventDefault</span>(); <span class="cmt">// stop default action</span>
+  e.<span class="fn">stopPropagation</span>(); <span class="cmt">// stop event bubbling</span>
+  <span class="fn">console</span>.<span class="fn">log</span>(e.target, e.type, e.clientX);
+});</pre>
+    <button id="info-btn">▶ Click to inspect event object</button>
+    <div class="output" id="out-event">–</div>
+  </div>
+</div>
+
+<script>
+  // Mouse events
+  document.getElementById('click-btn').addEventListener('click', () => {
+    document.getElementById('out-click').textContent = '✔ Single click fired!\nevent.type = "click"';
+  });
+  let dblCount = 0;
+  document.getElementById('dbl-btn').addEventListener('dblclick', () => {
+    dblCount++;
+    document.getElementById('out-click').textContent = `✔ Double-click fired! (×${dblCount})\nevent.type = "dblclick"`;
+  });
+
+  // Hover
+  const hoverBox = document.getElementById('hover-box');
+  hoverBox.addEventListener('mouseover', () => {
+    hoverBox.style.background = 'var(--accent)';
+    hoverBox.style.color = '#111';
+    document.getElementById('out-hover').textContent = '▲ mouseover — cursor entered the element';
+  });
+  hoverBox.addEventListener('mouseout', () => {
+    hoverBox.style.background = 'var(--surface2)';
+    hoverBox.style.color = 'var(--muted)';
+    document.getElementById('out-hover').textContent = '▼ mouseout — cursor left the element';
+  });
+
+  // Keyboard
+  const keyLog = [];
+  document.getElementById('key-input').addEventListener('keydown', (e) => {
+    keyLog.unshift(`key="${e.key}"  code="${e.code}"  ctrl=${e.ctrlKey}  shift=${e.shiftKey}`);
+    document.getElementById('out-key').textContent = keyLog.slice(0, 5).join('\n');
+  });
+
+  // Form input
+  document.getElementById('form-input').addEventListener('input', (e) => {
+    document.getElementById('out-form').textContent =
+      `Real-time value: "${e.target.value}"\nLength: ${e.target.value.length} characters`;
+  });
+
+  // Event object
+  document.getElementById('info-btn').addEventListener('click', (e) => {
+    document.getElementById('out-event').textContent =
+      `e.type     → "${e.type}"\ne.target   → <${e.target.tagName.toLowerCase()}>\ne.clientX  → ${e.clientX}px\ne.clientY  → ${e.clientY}px\ne.timeStamp → ${Math.round(e.timeStamp)}ms`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>07 — Functions</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">07 / 18 — FUNCTIONS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 07</p>
+  <h1>JS <em>Functions</em></h1>
+  <p class="summary">Functions are reusable blocks of code. You define them once and call them many times. JavaScript has several ways to declare functions: declarations, expressions, and arrow functions.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Function Types</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Declaration</span><span style="color:var(--accent)">Hoisted</span></div>
+      <div class="card-body">
+        <p class="card-desc">Can be called before it's defined. Classic style.</p>
+        <pre><span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">"Hello, "</span> + name + <span class="str">"!"</span>;
+}
+<span class="fn">greet</span>(<span class="str">"Ana"</span>); <span class="cmt">// "Hello, Ana!"</span></pre>
+        <input id="fn-name" placeholder="Enter a name" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:.6rem;">
+        <button onclick="runDecl()">▶ Call greet()</button>
+        <div class="output" id="out-decl">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Expression</span><span style="color:var(--accent2)">Not Hoisted</span></div>
+      <div class="card-body">
+        <p class="card-desc">Stored in a variable. Must be defined before calling.</p>
+        <pre><span class="kw">const</span> add = <span class="kw">function</span>(a, b) {
+  <span class="kw">return</span> a + b;
+};
+<span class="fn">add</span>(<span class="num">3</span>, <span class="num">4</span>); <span class="cmt">// 7</span></pre>
+        <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
+          <input id="fe-a" type="number" value="3" style="width:60px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+          <input id="fe-b" type="number" value="4" style="width:60px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+          <button onclick="runExpr()">▶ add()</button>
+        </div>
+        <div class="output" id="out-expr">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Arrow Function</span><span style="color:var(--success)">ES6+</span></div>
+      <div class="card-body">
+        <p class="card-desc">Shorter syntax. Great for callbacks. No own `this`.</p>
+        <pre><span class="kw">const</span> multiply = (a, b) => a * b;
+<span class="kw">const</span> square = n => n * n;
+<span class="kw">const</span> sayHi = () => <span class="str">"Hi!"</span>;</pre>
+        <input id="arrow-n" type="number" value="7" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:.6rem;">
+        <button onclick="runArrow()">▶ square(n)</button>
+        <div class="output" id="out-arrow">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Default & Rest Parameters</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Default Parameters</span></div>
+      <div class="card-body">
+        <pre><span class="kw">function</span> <span class="fn">greetUser</span>(
+  name = <span class="str">"Guest"</span>,
+  greeting = <span class="str">"Hello"</span>
+) {
+  <span class="kw">return</span> <span class="str">`${greeting}, ${name}!`</span>;
+}</pre>
+        <button onclick="runDefault()">▶ Call with no args</button>
+        <div class="output" id="out-default">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Rest Parameters (...)</span></div>
+      <div class="card-body">
+        <pre><span class="kw">function</span> <span class="fn">sum</span>(...numbers) {
+  <span class="kw">return</span> numbers
+    .<span class="fn">reduce</span>((acc, n) => acc + n, <span class="num">0</span>);
+}
+<span class="fn">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>); <span class="cmt">// 15</span></pre>
+        <button onclick="runRest()">▶ sum(1,2,3,4,5)</button>
+        <div class="output" id="out-rest">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Callback & IIFE</p>
+  <div class="card-full">
+    <h3>Passing functions as arguments</h3>
+    <pre><span class="kw">function</span> <span class="fn">runTwice</span>(fn) {
+  fn(); fn();
+}
+<span class="fn">runTwice</span>(() => <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Hello!"</span>)); <span class="cmt">// prints twice</span>
+
+<span class="cmt">// IIFE — runs immediately</span>
+(() => <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"I ran instantly!"</span>))();</pre>
+    <button onclick="runCallback()">▶ Run callback demo</button>
+    <div class="output" id="out-cb">–</div>
+  </div>
+</div>
+
+<script>
+  function greet(name) { return "Hello, " + name + "!"; }
+  function runDecl() {
+    const name = document.getElementById('fn-name').value || "World";
+    document.getElementById('out-decl').textContent = greet(name);
+  }
+  function runExpr() {
+    const add = function(a, b) { return a + b; };
+    const a = parseFloat(document.getElementById('fe-a').value);
+    const b = parseFloat(document.getElementById('fe-b').value);
+    document.getElementById('out-expr').textContent = `add(${a}, ${b}) = ${add(a,b)}`;
+  }
+  function runArrow() {
+    const square = n => n * n;
+    const n = parseFloat(document.getElementById('arrow-n').value);
+    document.getElementById('out-arrow').textContent = `square(${n}) = ${square(n)}`;
+  }
+  function runDefault() {
+    function greetUser(name = "Guest", greeting = "Hello") {
+      return `${greeting}, ${name}!`;
+    }
+    document.getElementById('out-default').textContent =
+      `greetUser() → "${greetUser()}"\ngreetUser("Ana") → "${greetUser("Ana")}"\ngreetUser("Bob","Hi") → "${greetUser("Bob","Hi")}"`;
+  }
+  function runRest() {
+    function sum(...numbers) { return numbers.reduce((acc, n) => acc + n, 0); }
+    document.getElementById('out-rest').textContent =
+      `sum(1,2,3,4,5) = ${sum(1,2,3,4,5)}\nsum(10,20) = ${sum(10,20)}\nsum(1,2,3,4,5,6,7,8,9,10) = ${sum(1,2,3,4,5,6,7,8,9,10)}`;
+  }
+  function runCallback() {
+    const log = [];
+    function runTwice(fn) { fn(); fn(); }
+    runTwice(() => log.push("Hello from callback!"));
+    const iife = (() => "I ran instantly as an IIFE!")();
+    document.getElementById('out-cb').textContent =
+      `runTwice output:\n${log.join('\n')}\n\nIIFE result: "${iife}"`;
+  }
+</script>
+</body>
+</html>

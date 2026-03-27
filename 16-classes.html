@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>16 — Classes</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">16 / 18 — CLASSES</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 16</p>
+  <h1>JS <em>Classes</em></h1>
+  <p class="summary">Classes are blueprints for creating objects. They bundle data (properties) and behavior (methods) together. JavaScript classes use a constructor to set initial values, and support inheritance via extends.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Basic Class</p>
+  <div class="card-full">
+    <pre><span class="kw">class</span> <span class="fn">Animal</span> {
+  <span class="fn">constructor</span>(name, sound) {
+    <span class="kw">this</span>.name = name;
+    <span class="kw">this</span>.sound = sound;
+  }
+  <span class="fn">speak</span>() {
+    <span class="kw">return</span> <span class="str">`${<span class="kw">this</span>.name} says: ${<span class="kw">this</span>.sound}!`</span>;
+  }
+}
+<span class="kw">const</span> cat = <span class="kw">new</span> <span class="fn">Animal</span>(<span class="str">"Cat"</span>, <span class="str">"Meow"</span>);</pre>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;">
+      <input id="animal-name" value="Cat" placeholder="Name" style="width:100px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <input id="animal-sound" value="Meow" placeholder="Sound" style="width:100px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="runAnimal()">▶ new Animal()</button>
+    </div>
+    <div class="output" id="out-animal">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Inheritance — extends & super</p>
+  <div class="card-full">
+    <pre><span class="kw">class</span> <span class="fn">Dog</span> <span class="kw">extends</span> <span class="fn">Animal</span> {
+  <span class="fn">constructor</span>(name, breed) {
+    <span class="fn">super</span>(name, <span class="str">"Woof"</span>); <span class="cmt">// call parent constructor</span>
+    <span class="kw">this</span>.breed = breed;
+  }
+  <span class="fn">fetch</span>(item) {
+    <span class="kw">return</span> <span class="str">`${<span class="kw">this</span>.name} fetches the ${item}!`</span>;
+  }
+}</pre>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;">
+      <input id="dog-name" value="Rex" placeholder="Dog name" style="width:100px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <input id="dog-breed" value="Labrador" placeholder="Breed" style="width:110px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="runDog()">▶ new Dog()</button>
+    </div>
+    <div class="output" id="out-dog">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Static Methods & Getters/Setters</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Static Methods</span></div>
+      <div class="card-body">
+        <p class="card-desc">Called on the class itself, not on instances.</p>
+        <pre><span class="kw">class</span> <span class="fn">MathHelper</span> {
+  <span class="kw">static</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b; }
+  <span class="kw">static</span> PI = <span class="num">3.14159</span>;
+}
+<span class="fn">MathHelper</span>.<span class="fn">add</span>(<span class="num">3</span>, <span class="num">4</span>); <span class="cmt">// 7</span></pre>
+        <button onclick="runStatic()">▶ Run</button>
+        <div class="output" id="out-static">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Getters & Setters</span></div>
+      <div class="card-body">
+        <p class="card-desc">Access properties like values while running logic behind the scenes.</p>
+        <pre><span class="kw">class</span> <span class="fn">Temperature</span> {
+  <span class="kw">get</span> <span class="fn">fahrenheit</span>() {
+    <span class="kw">return</span> <span class="kw">this</span>._c * <span class="num">9/5</span> + <span class="num">32</span>;
+  }
+}</pre>
+        <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
+          <input id="celsius-in" type="number" value="100" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+          <button onclick="runTemp()">▶ Convert °C</button>
+        </div>
+        <div class="output" id="out-temp">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  class Animal {
+    constructor(name, sound) { this.name = name; this.sound = sound; }
+    speak() { return `${this.name} says: ${this.sound}!`; }
+  }
+  class Dog extends Animal {
+    constructor(name, breed) { super(name, "Woof"); this.breed = breed; }
+    fetch(item) { return `${this.name} fetches the ${item}!`; }
+    speak() { return super.speak() + ` (${this.breed})`; }
+  }
+  class Temperature {
+    constructor(c) { this._c = c; }
+    get fahrenheit() { return this._c * 9/5 + 32; }
+    get kelvin() { return this._c + 273.15; }
+    set celsius(val) { if (val < -273.15) throw new Error("Too cold!"); this._c = val; }
+    get celsius() { return this._c; }
+  }
+
+  function runAnimal() {
+    const name = document.getElementById('animal-name').value || "Cat";
+    const sound = document.getElementById('animal-sound').value || "Meow";
+    const a = new Animal(name, sound);
+    document.getElementById('out-animal').textContent =
+      `new Animal("${name}", "${sound}")\na.name = "${a.name}"\na.sound = "${a.sound}"\na.speak() = "${a.speak()}"`;
+  }
+  function runDog() {
+    const name = document.getElementById('dog-name').value || "Rex";
+    const breed = document.getElementById('dog-breed').value || "Labrador";
+    const dog = new Dog(name, breed);
+    document.getElementById('out-dog').textContent =
+      `new Dog("${name}", "${breed}")\ndog.speak() = "${dog.speak()}"\ndog.fetch("ball") = "${dog.fetch("ball")}"\ndog instanceof Dog:    ${dog instanceof Dog}\ndog instanceof Animal: ${dog instanceof Animal}`;
+  }
+  function runStatic() {
+    class MathHelper { static add(a,b){return a+b;} static PI = 3.14159; static circleArea(r){return MathHelper.PI*r*r;} }
+    document.getElementById('out-static').textContent =
+      `MathHelper.add(3, 4) = ${MathHelper.add(3,4)}\nMathHelper.PI = ${MathHelper.PI}\nMathHelper.circleArea(5) = ${MathHelper.circleArea(5).toFixed(2)}`;
+  }
+  function runTemp() {
+    const c = parseFloat(document.getElementById('celsius-in').value);
+    const t = new Temperature(c);
+    document.getElementById('out-temp').textContent =
+      `${c}°C = ${t.fahrenheit}°F = ${t.kelvin}K`;
+  }
+</script>
+</body>
+</html>

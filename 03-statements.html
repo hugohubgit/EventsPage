@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>03 — Statements</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <span>JS NOTES</span>
+  <span class="topic-id">03 / 18 — STATEMENTS</span>
+</nav>
+
+<div class="hero">
+  <p class="topic-label">Topic 03</p>
+  <h1>JS <em>Statements</em></h1>
+  <p class="summary">
+    A statement is an instruction that JavaScript executes. Programs are made up of a sequence
+    of statements. Each statement typically ends with a semicolon. Statements can declare variables,
+    call functions, create loops, make decisions, and more.
+  </p>
+</div>
+
+<div class="section">
+  <p class="section-title">Types of Statements</p>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-head"><span>Declaration Statement</span></div>
+      <div class="card-body">
+        <p class="card-desc">Creates a variable or function.</p>
+        <pre><span class="kw">let</span> name = <span class="str">"Ana"</span>;
+<span class="kw">const</span> age = <span class="num">25</span>;
+<span class="kw">function</span> <span class="fn">greet</span>() { <span class="cmt">/* ... */</span> }</pre>
+        <button onclick="runDeclaration()">▶ Run</button>
+        <div class="output" id="out-decl">–</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Expression Statement</span></div>
+      <div class="card-body">
+        <p class="card-desc">Evaluates an expression, often with a side effect like assignment or function call.</p>
+        <pre>x = <span class="num">10</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"hello"</span>);
+i++;</pre>
+        <button onclick="runExpression()">▶ Run</button>
+        <div class="output" id="out-expr">–</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Control Flow Statement</span></div>
+      <div class="card-body">
+        <p class="card-desc">Directs execution: if/else, switch, loops, return, break, continue.</p>
+        <pre><span class="kw">if</span> (age >= <span class="num">18</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Adult"</span>);
+} <span class="kw">else</span> {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Minor"</span>);
+}</pre>
+        <button onclick="runControl()">▶ Run</button>
+        <div class="output" id="out-ctrl">–</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>Block Statement</span></div>
+      <div class="card-body">
+        <p class="card-desc">Groups multiple statements together inside curly braces { }.</p>
+        <pre>{
+  <span class="kw">let</span> x = <span class="num">5</span>;
+  <span class="kw">let</span> y = <span class="num">10</span>;
+  <span class="fn">console</span>.<span class="fn">log</span>(x + y);
+}</pre>
+        <button onclick="runBlock()">▶ Run</button>
+        <div class="output" id="out-block">–</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Semicolons & Line Breaks</p>
+  <div class="card-full">
+    <h3>Semicolons are optional but recommended</h3>
+    <pre><span class="cmt">// With semicolons (recommended)</span>
+<span class="kw">let</span> a = <span class="num">1</span>;
+<span class="kw">let</span> b = <span class="num">2</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(a + b);
+
+<span class="cmt">// Without semicolons (ASI — Automatic Semicolon Insertion handles it)</span>
+<span class="kw">let</span> c = <span class="num">3</span>
+<span class="kw">let</span> d = <span class="num">4</span>
+<span class="fn">console</span>.<span class="fn">log</span>(c + d)</pre>
+    <button onclick="runSemicolon()">▶ Run both versions</button>
+    <div class="output" id="out-semi">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Empty Statement & Multiple Statements</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Multiple on one line</span></div>
+      <div class="card-body">
+        <pre><span class="kw">let</span> x = <span class="num">1</span>; <span class="kw">let</span> y = <span class="num">2</span>; <span class="fn">console</span>.<span class="fn">log</span>(x+y);</pre>
+        <p class="card-desc">Technically valid — but avoid it. One statement per line is more readable.</p>
+        <button onclick="runMultiple()">▶ Run</button>
+        <div class="output" id="out-multi">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Empty Statement</span></div>
+      <div class="card-body">
+        <pre><span class="cmt">// A lone semicolon = empty statement</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < <span class="num">3</span>; i++) ;
+<span class="cmt">// Loop runs but does nothing</span></pre>
+        <p class="card-desc">Rarely useful. Can cause bugs if accidentally placed after an if/for.</p>
+        <button onclick="runEmpty()">▶ Run</button>
+        <div class="output" id="out-empty">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function runDeclaration() {
+    let name = "Ana";
+    const age = 25;
+    function greet(n) { return "Hello, " + n + "!"; }
+    document.getElementById('out-decl').textContent =
+      'let name = "' + name + '"\nconst age = ' + age + '\ngreet("Ana") → "' + greet(name) + '"';
+  }
+  function runExpression() {
+    let x = 0;
+    x = 10;
+    let i = 0; i++;
+    document.getElementById('out-expr').textContent =
+      'x = 10 → x is now: ' + x + '\ni++ → i is now: ' + i;
+  }
+  function runControl() {
+    const age = 20;
+    const result = age >= 18 ? "Adult ✔" : "Minor ✖";
+    document.getElementById('out-ctrl').textContent =
+      'age = ' + age + '\nif (age >= 18) → ' + result;
+  }
+  function runBlock() {
+    let result;
+    {
+      let x = 5;
+      let y = 10;
+      result = x + y;
+    }
+    document.getElementById('out-block').textContent =
+      'Block ran: x=5, y=10\nx + y = ' + result;
+  }
+  function runSemicolon() {
+    let a = 1; let b = 2;
+    let c = 3
+    let d = 4
+    document.getElementById('out-semi').textContent =
+      'With semicolons: a + b = ' + (a+b) + '\nWithout semicolons: c + d = ' + (c+d) + '\nBoth work the same!';
+  }
+  function runMultiple() {
+    let x = 1; let y = 2;
+    document.getElementById('out-multi').textContent = 'x + y = ' + (x+y) + '\n(works, but use one statement per line in real code)';
+  }
+  function runEmpty() {
+    let count = 0;
+    for (let i = 0; i < 3; i++) count++;
+    document.getElementById('out-empty').textContent =
+      'Loop ran 3 times but did nothing with the empty statement.\ncount (from a separate counter): ' + count;
+  }
+</script>
+</body>
+</html>

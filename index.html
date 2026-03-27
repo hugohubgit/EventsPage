@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JS Notes — Index</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .index-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem; text-decoration: none; color: var(--text);
+      display: block; transition: border-color .2s, transform .2s;
+    }
+    .index-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .index-num { font-family: 'JetBrains Mono', monospace; font-size: .65rem; color: var(--muted); margin-bottom: .4rem; }
+    .index-title { font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+    .index-desc { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--muted); line-height: 1.5; }
+    .files { display: flex; gap: .4rem; margin-top: .8rem; }
+    .badge { font-family: 'JetBrains Mono', monospace; font-size: .65rem; padding: .2rem .5rem; border-radius: 3px; border: 1px solid var(--border); color: var(--accent2); }
+  </style>
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">INDEX</span></nav>
+<div class="hero">
+  <p class="topic-label">All Topics</p>
+  <h1>JS <em>Notes</em></h1>
+  <p class="summary">Your personal JavaScript reference. 18 topics, each with an interactive HTML file and a commented JS file. Open any topic to read the explanation and run the live examples.</p>
+</div>
+<div class="section">
+  <p class="section-title">Topics</p>
+  <div class="index-grid">
+    <a class="index-card" href="01-internal-external-js.html">
+      <p class="index-num">01 / 18</p>
+      <p class="index-title">Internal & External JS</p>
+      <p class="index-desc">How to include JS in HTML — inline script tags vs external .js files, and where to place them.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="02-output-types.html">
+      <p class="index-num">02 / 18</p>
+      <p class="index-title">Output Types</p>
+      <p class="index-desc">console.log, alert, document.write, innerHTML — how to display data in different ways.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="03-statements.html">
+      <p class="index-num">03 / 18</p>
+      <p class="index-title">Statements</p>
+      <p class="index-desc">Declarations, expressions, blocks, control flow — the building blocks of a JS program.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="04-syntax.html">
+      <p class="index-num">04 / 18</p>
+      <p class="index-title">Syntax</p>
+      <p class="index-desc">Case sensitivity, naming rules, camelCase, semicolons, quotes, and strict mode.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="05-var-let-const.html">
+      <p class="index-num">05 / 18</p>
+      <p class="index-title">var, let & const</p>
+      <p class="index-desc">Three ways to declare variables. Scope, hoisting, and when to use each.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="06-operators.html">
+      <p class="index-num">06 / 18</p>
+      <p class="index-title">Operators</p>
+      <p class="index-desc">Arithmetic, assignment, comparison (== vs ===), logical, ternary, and typeof.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="07-functions.html">
+      <p class="index-num">07 / 18</p>
+      <p class="index-title">Functions</p>
+      <p class="index-desc">Declarations, expressions, arrow functions, default params, rest params, callbacks.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="08-objects.html">
+      <p class="index-num">08 / 18</p>
+      <p class="index-title">Objects</p>
+      <p class="index-desc">Object literals, dot/bracket notation, methods, destructuring, spread, Object.keys/values.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="09-events.html">
+      <p class="index-num">09 / 18</p>
+      <p class="index-title">Events</p>
+      <p class="index-desc">addEventListener, mouse/keyboard/form events, the event object, bubbling, delegation.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="10-arrays.html">
+      <p class="index-num">10 / 18</p>
+      <p class="index-title">Arrays</p>
+      <p class="index-desc">Creating, accessing, push/pop/shift/unshift, destructuring, spread, searching.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="11-array-methods.html">
+      <p class="index-num">11 / 18</p>
+      <p class="index-title">Array Methods</p>
+      <p class="index-desc">map, filter, reduce, find, some, every, sort, slice, join — with chaining.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="12-if-else.html">
+      <p class="index-num">12 / 18</p>
+      <p class="index-title">If / Else</p>
+      <p class="index-desc">Conditionals, truthy/falsy values, ternary operator, short-circuit evaluation.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="13-switch.html">
+      <p class="index-num">13 / 18</p>
+      <p class="index-title">Switch</p>
+      <p class="index-desc">Switch statement, fall-through, break/return, and when to use switch vs if/else.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="14-loops.html">
+      <p class="index-num">14 / 18</p>
+      <p class="index-title">Loops</p>
+      <p class="index-desc">for, while, do...while, for...of, for...in, break, continue, and nested loops.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="15-settimeout-setinterval.html">
+      <p class="index-num">15 / 18</p>
+      <p class="index-title">setTimeout & setInterval</p>
+      <p class="index-desc">Scheduling code with delays, repeating intervals, clearing timers, and the event loop.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="16-classes.html">
+      <p class="index-num">16 / 18</p>
+      <p class="index-title">Classes</p>
+      <p class="index-desc">Class syntax, constructor, methods, inheritance (extends/super), static, getters/setters.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="17-dates.html">
+      <p class="index-num">17 / 18</p>
+      <p class="index-title">Date Manipulation</p>
+      <p class="index-desc">Creating dates, getting/setting parts, formatting, calculating differences and offsets.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+    <a class="index-card" href="18-json.html">
+      <p class="index-num">18 / 18</p>
+      <p class="index-title">JSON</p>
+      <p class="index-desc">JSON.stringify and JSON.parse, error handling, deep cloning, and localStorage usage.</p>
+      <div class="files"><span class="badge">.html</span><span class="badge">.js</span></div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

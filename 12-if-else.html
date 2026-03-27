@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>12 — If / Else</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">12 / 18 — IF / ELSE</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 12</p>
+  <h1><em>If</em> / Else</h1>
+  <p class="summary">Conditional statements let your code make decisions. if runs a block when a condition is true. else if adds more conditions. else is the fallback. JavaScript also has shorthand forms like the ternary operator.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Basic If / Else If / Else</p>
+  <div class="card-full">
+    <h3>Grade calculator</h3>
+    <pre><span class="kw">if</span> (score >= <span class="num">90</span>) grade = <span class="str">"A"</span>;
+<span class="kw">else if</span> (score >= <span class="num">75</span>) grade = <span class="str">"B"</span>;
+<span class="kw">else if</span> (score >= <span class="num">60</span>) grade = <span class="str">"C"</span>;
+<span class="kw">else</span> grade = <span class="str">"F"</span>;</pre>
+    <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem;">
+      <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">Score (0–100):</label>
+      <input id="score-in" type="range" min="0" max="100" value="75" style="flex:1;" oninput="updateScore()">
+      <span id="score-val" style="font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent);min-width:30px;">75</span>
+    </div>
+    <button onclick="runGrade()">▶ Evaluate grade</button>
+    <div class="output" id="out-grade">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Truthy & Falsy Values</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Falsy values</span><span style="color:#f04060">treated as false</span></div>
+      <div class="card-body">
+        <pre><span class="kw">false</span>, <span class="num">0</span>, <span class="str">""</span>, <span class="kw">null</span>,
+<span class="kw">undefined</span>, <span class="fn">NaN</span></pre>
+        <button onclick="runFalsy()">▶ Test all falsy values</button>
+        <div class="output" id="out-falsy">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Truthy values</span><span style="color:var(--success)">treated as true</span></div>
+      <div class="card-body">
+        <pre><span class="str">"hello"</span>, <span class="num">1</span>, <span class="num">-1</span>, <span class="str">"0"</span>,
+[], {}, <span class="kw">function</span>(){}</pre>
+        <button onclick="runTruthy()">▶ Test truthy values</button>
+        <div class="output" id="out-truthy">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Ternary & Short-Circuit</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Ternary Operator</span></div>
+      <div class="card-body">
+        <pre><span class="cmt">// condition ? ifTrue : ifFalse</span>
+<span class="kw">const</span> access =
+  age >= <span class="num">18</span> ? <span class="str">"Allowed"</span> : <span class="str">"Denied"</span>;</pre>
+        <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
+          <input id="age-in" type="number" value="20" placeholder="Age" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+          <button onclick="runTernary()">▶ Check access</button>
+        </div>
+        <div class="output" id="out-tern">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Short-Circuit Evaluation</span></div>
+      <div class="card-body">
+        <pre><span class="cmt">// && — runs right side only if left is truthy</span>
+isLoggedIn && <span class="fn">showDashboard</span>();
+
+<span class="cmt">// || — falls back if left is falsy</span>
+<span class="kw">const</span> name = input || <span class="str">"Guest"</span>;
+
+<span class="cmt">// ?? — only falls back on null/undefined</span>
+<span class="kw">const</span> val = data ?? <span class="str">"default"</span>;</pre>
+        <button onclick="runShort()">▶ Run examples</button>
+        <div class="output" id="out-short">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateScore() {
+    document.getElementById('score-val').textContent = document.getElementById('score-in').value;
+  }
+  function runGrade() {
+    const score = parseInt(document.getElementById('score-in').value);
+    let grade, label;
+    if (score >= 90) { grade = "A"; label = "Excellent!"; }
+    else if (score >= 75) { grade = "B"; label = "Good!"; }
+    else if (score >= 60) { grade = "C"; label = "Pass"; }
+    else { grade = "F"; label = "Fail"; }
+    const pass = score >= 60 ? "Pass ✔" : "Fail ✖";
+    document.getElementById('out-grade').textContent =
+      `Score: ${score}\nGrade: ${grade} — ${label}\nResult: ${pass}`;
+  }
+  function runFalsy() {
+    const vals = [false, 0, "", null, undefined, NaN];
+    const results = vals.map(v => `${String(v).padEnd(10)} → ${v ? "truthy" : "FALSY"}`);
+    document.getElementById('out-falsy').textContent = results.join('\n');
+  }
+  function runTruthy() {
+    const vals = ["hello", 1, -1, "0", [], {}];
+    const labels = ['"hello"', '1', '-1', '"0"', '[]', '{}'];
+    const results = labels.map((l, i) => `${l.padEnd(10)} → ${vals[i] ? "TRUTHY" : "falsy"}`);
+    document.getElementById('out-truthy').textContent = results.join('\n');
+  }
+  function runTernary() {
+    const age = parseInt(document.getElementById('age-in').value);
+    const access = age >= 18 ? "Allowed ✔" : "Denied ✖";
+    const category = age >= 65 ? "Senior" : age >= 18 ? "Adult" : age >= 13 ? "Teen" : "Child";
+    document.getElementById('out-tern').textContent =
+      `age = ${age}\nAccess: ${access}\nCategory: ${category}`;
+  }
+  function runShort() {
+    const isLoggedIn = true;
+    const input = "";
+    const name = input || "Guest";
+    const data = null;
+    const val = data ?? "default (null fallback)";
+    const zero = 0;
+    const val2 = zero ?? "won't use this";
+    document.getElementById('out-short').textContent =
+      `"" || "Guest"   → "${name}" (OR falls back)\nnull ?? "default" → "${val}"\n0 ?? "fallback"   → ${val2} (0 is not null/undefined!)`;
+  }
+</script>
+</body>
+</html>

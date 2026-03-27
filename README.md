@@ -1,0 +1,1 @@
+Project build using Claude AI aiming to study HTML, CSS and JS

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>17 — Date Manipulation</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">17 / 18 — DATE MANIPULATION</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 17</p>
+  <h1>Date <em>Manipulation</em></h1>
+  <p class="summary">The Date object lets you work with dates and times in JavaScript. You can get the current date, extract parts (year, month, day), format it for display, calculate differences, and schedule relative to time.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Creating Dates</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>new Date()</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> now = <span class="kw">new</span> <span class="fn">Date</span>();
+<span class="kw">const</span> d1 = <span class="kw">new</span> <span class="fn">Date</span>(<span class="str">"2024-06-15"</span>);
+<span class="kw">const</span> d2 = <span class="kw">new</span> <span class="fn">Date</span>(<span class="num">2024</span>, <span class="num">5</span>, <span class="num">15</span>);
+<span class="cmt">// ⚠ month is 0-indexed!</span></pre>
+        <button onclick="runCreate()">▶ Run</button>
+        <div class="output" id="out-create">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Getting Parts</span></div>
+      <div class="card-body">
+        <pre>d.<span class="fn">getFullYear</span>()  <span class="cmt">// 2024</span>
+d.<span class="fn">getMonth</span>()     <span class="cmt">// 0–11</span>
+d.<span class="fn">getDate</span>()      <span class="cmt">// 1–31</span>
+d.<span class="fn">getDay</span>()       <span class="cmt">// 0–6 (Sun–Sat)</span>
+d.<span class="fn">getHours</span>()     <span class="cmt">// 0–23</span>
+d.<span class="fn">getTime</span>()      <span class="cmt">// ms since 1970</span></pre>
+        <button onclick="runParts()">▶ Get today's parts</button>
+        <div class="output" id="out-parts">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Formatting Dates</p>
+  <div class="card-full">
+    <pre>d.<span class="fn">toLocaleDateString</span>(<span class="str">"pt-BR"</span>)   <span class="cmt">// "15/06/2024"</span>
+d.<span class="fn">toLocaleDateString</span>(<span class="str">"en-US"</span>)   <span class="cmt">// "6/15/2024"</span>
+d.<span class="fn">toISOString</span>()               <span class="cmt">// "2024-06-15T..."</span>
+d.<span class="fn">toLocaleString</span>(<span class="str">"en-US"</span>, { weekday: <span class="str">"long"</span> })</pre>
+    <button onclick="runFormat()">▶ Format today's date</button>
+    <div class="output" id="out-format">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Date Arithmetic</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Days between two dates</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> diff = end - start;
+<span class="kw">const</span> days = diff /
+  (<span class="num">1000</span> * <span class="num">60</span> * <span class="num">60</span> * <span class="num">24</span>);</pre>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;">
+          <input type="date" id="date-a" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.75rem;">
+          <input type="date" id="date-b" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.75rem;">
+        </div>
+        <button onclick="runDiff()">▶ Calculate difference</button>
+        <div class="output" id="out-diff">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Add days to a date</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> future = <span class="kw">new</span> <span class="fn">Date</span>();
+future.<span class="fn">setDate</span>(
+  future.<span class="fn">getDate</span>() + <span class="num">30</span>
+);</pre>
+        <div style="display:flex;gap:.5rem;margin-bottom:.6rem;align-items:center;">
+          <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">+</label>
+          <input id="days-add" type="number" value="30" style="width:70px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+          <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">days from today</label>
+        </div>
+        <button onclick="runAddDays()">▶ Calculate</button>
+        <div class="output" id="out-add">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  // Set default date inputs to today and +7 days
+  window.addEventListener('DOMContentLoaded', () => {
+    const today = new Date();
+    const nextWeek = new Date(); nextWeek.setDate(today.getDate() + 7);
+    document.getElementById('date-a').value = today.toISOString().split('T')[0];
+    document.getElementById('date-b').value = nextWeek.toISOString().split('T')[0];
+  });
+
+  function runCreate() {
+    const now = new Date();
+    document.getElementById('out-create').textContent =
+      `new Date() → ${now.toLocaleString()}\nnew Date("2024-06-15") → ${new Date("2024-06-15").toDateString()}\nnew Date(2024, 5, 15) → ${new Date(2024,5,15).toDateString()}\n⚠ Month 5 = June (months are 0-indexed)`;
+  }
+  function runParts() {
+    const d = new Date();
+    document.getElementById('out-parts').textContent =
+      `getFullYear() → ${d.getFullYear()}\ngetMonth()    → ${d.getMonth()} (= ${months[d.getMonth()]})\ngetDate()     → ${d.getDate()}\ngetDay()      → ${d.getDay()} (= ${days[d.getDay()]})\ngetHours()    → ${d.getHours()}\ngetMinutes()  → ${d.getMinutes()}\ngetSeconds()  → ${d.getSeconds()}\ngetTime()     → ${d.getTime()} ms`;
+  }
+  function runFormat() {
+    const d = new Date();
+    document.getElementById('out-format').textContent =
+      `toLocaleDateString("pt-BR")   → ${d.toLocaleDateString("pt-BR")}\ntoLocaleDateString("en-US")   → ${d.toLocaleDateString("en-US")}\ntoISOString()                 → ${d.toISOString()}\ntoDateString()                → ${d.toDateString()}\ntoLocaleString()              → ${d.toLocaleString()}\n\nWith options:\n${d.toLocaleDateString("en-US", {weekday:"long",year:"numeric",month:"long",day:"numeric"})}`;
+  }
+  function runDiff() {
+    const a = new Date(document.getElementById('date-a').value);
+    const b = new Date(document.getElementById('date-b').value);
+    const diffMs = Math.abs(b - a);
+    const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+    const diffWeeks = (diffDays / 7).toFixed(1);
+    document.getElementById('out-diff').textContent =
+      `From: ${a.toDateString()}\nTo:   ${b.toDateString()}\n\nDifference: ${diffDays} days (${diffWeeks} weeks)`;
+  }
+  function runAddDays() {
+    const n = parseInt(document.getElementById('days-add').value);
+    const future = new Date();
+    future.setDate(future.getDate() + n);
+    document.getElementById('out-add').textContent =
+      `Today:      ${new Date().toDateString()}\n+${n} days:    ${future.toDateString()}\nFormatted:  ${future.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>08 — Objects</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">08 / 18 — OBJECTS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 08</p>
+  <h1>JS <em>Objects</em></h1>
+  <p class="summary">An object is a collection of key-value pairs. Keys are called properties; values can be any data type, including functions (called methods). Objects are used to group related data and behavior together.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Creating & Accessing Objects</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Object Literal</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> person = {
+  name: <span class="str">"Ana"</span>,
+  age: <span class="num">25</span>,
+  city: <span class="str">"São Paulo"</span>,
+  <span class="fn">greet</span>() {
+    <span class="kw">return</span> <span class="str">`Hi, I'm ${<span class="kw">this</span>.name}`</span>;
+  }
+};</pre>
+        <button onclick="runLiteral()">▶ Create & inspect</button>
+        <div class="output" id="out-lit">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Dot vs Bracket Notation</span></div>
+      <div class="card-body">
+        <pre><span class="fn">person</span>.name        <span class="cmt">// "Ana" (dot)</span>
+<span class="fn">person</span>[<span class="str">"age"</span>]     <span class="cmt">// 25  (bracket)</span>
+
+<span class="cmt">// Bracket useful for dynamic keys:</span>
+<span class="kw">const</span> key = <span class="str">"city"</span>;
+<span class="fn">person</span>[key]       <span class="cmt">// "São Paulo"</span></pre>
+        <input id="obj-key" placeholder="Try: name, age, city" style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem .7rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;margin-bottom:.6rem;">
+        <button onclick="runAccess()">▶ Access property</button>
+        <div class="output" id="out-access">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Add / Update / Delete</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> obj = { a: <span class="num">1</span> };
+obj.b = <span class="num">2</span>;        <span class="cmt">// add</span>
+obj.a = <span class="num">99</span>;       <span class="cmt">// update</span>
+<span class="kw">delete</span> obj.b;    <span class="cmt">// delete</span></pre>
+        <button onclick="runMutate()">▶ Run mutation demo</button>
+        <div class="output" id="out-mut">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Destructuring & Spread</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Destructuring</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> { name, age } = person;
+<span class="cmt">// Rename:</span>
+<span class="kw">const</span> { name: fullName } = person;
+<span class="cmt">// Default value:</span>
+<span class="kw">const</span> { job = <span class="str">"Unknown"</span> } = person;</pre>
+        <button onclick="runDestructure()">▶ Run</button>
+        <div class="output" id="out-destr">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Spread Operator</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> base = { color: <span class="str">"red"</span> };
+<span class="kw">const</span> updated = {
+  ...base,
+  size: <span class="str">"L"</span>,
+  stock: <span class="num">10</span>
+};</pre>
+        <button onclick="runSpread()">▶ Run</button>
+        <div class="output" id="out-spread">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Object Methods</p>
+  <div class="card-full">
+    <pre><span class="fn">Object</span>.<span class="fn">keys</span>(obj)     <span class="cmt">// array of keys</span>
+<span class="fn">Object</span>.<span class="fn">values</span>(obj)   <span class="cmt">// array of values</span>
+<span class="fn">Object</span>.<span class="fn">entries</span>(obj)  <span class="cmt">// array of [key, value] pairs</span></pre>
+    <button onclick="runObjMethods()">▶ Run Object methods</button>
+    <div class="output" id="out-methods">–</div>
+  </div>
+</div>
+
+<script>
+  const person = { name: "Ana", age: 25, city: "São Paulo", greet() { return `Hi, I'm ${this.name}!`; } };
+  function runLiteral() {
+    document.getElementById('out-lit').textContent =
+      `person.name → "${person.name}"\nperson.age → ${person.age}\nperson.city → "${person.city}"\nperson.greet() → "${person.greet()}"`;
+  }
+  function runAccess() {
+    const key = document.getElementById('obj-key').value.trim() || "name";
+    const val = person[key];
+    document.getElementById('out-access').textContent =
+      val !== undefined ? `person["${key}"] → ${JSON.stringify(val)}` : `person["${key}"] → undefined (key not found)`;
+  }
+  function runMutate() {
+    const obj = { a: 1 };
+    const step1 = JSON.stringify(obj);
+    obj.b = 2;
+    const step2 = JSON.stringify(obj);
+    obj.a = 99;
+    const step3 = JSON.stringify(obj);
+    delete obj.b;
+    const step4 = JSON.stringify(obj);
+    document.getElementById('out-mut').textContent =
+      `Initial:  ${step1}\nAfter add: ${step2}\nAfter update: ${step3}\nAfter delete: ${step4}`;
+  }
+  function runDestructure() {
+    const { name, age } = person;
+    const { name: fullName } = person;
+    const { job = "Unknown" } = person;
+    document.getElementById('out-destr').textContent =
+      `const { name, age } → name="${name}", age=${age}\nconst { name: fullName } → fullName="${fullName}"\nconst { job = "Unknown" } → job="${job}"`;
+  }
+  function runSpread() {
+    const base = { color: "red", size: "M" };
+    const updated = { ...base, size: "L", stock: 10 };
+    document.getElementById('out-spread').textContent =
+      `base:    ${JSON.stringify(base)}\nupdated: ${JSON.stringify(updated)}\n(size was overridden, stock was added)`;
+  }
+  function runObjMethods() {
+    const obj = { name: "Ana", age: 25, city: "SP" };
+    document.getElementById('out-methods').textContent =
+      `Object.keys()    → [${Object.keys(obj).map(k=>`"${k}"`)}]\nObject.values()  → [${Object.values(obj).map(v=>`"${v}"`)}]\nObject.entries() → ${JSON.stringify(Object.entries(obj))}`;
+  }
+</script>
+</body>
+</html>

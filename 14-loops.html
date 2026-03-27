@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>14 — Loops</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">14 / 18 — LOOPS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 14</p>
+  <h1><em>Loops</em></h1>
+  <p class="summary">Loops repeat a block of code. JavaScript has for (count-based), while (condition-based), do...while (runs at least once), for...of (array values), and for...in (object keys).</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Loop Types</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>for loop</span><span style="color:var(--accent)">Count-based</span></div>
+      <div class="card-body">
+        <pre><span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < <span class="num">5</span>; i++) {
+  <span class="fn">console</span>.<span class="fn">log</span>(i);
+}</pre>
+        <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
+          <input id="for-n" type="number" value="5" min="1" max="20" style="width:70px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+          <button onclick="runFor()">▶ Run for(0 to n)</button>
+        </div>
+        <div class="output" id="out-for">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>while loop</span><span style="color:var(--accent2)">Condition-based</span></div>
+      <div class="card-body">
+        <pre><span class="kw">let</span> n = <span class="num">1</span>;
+<span class="kw">while</span> (n <= <span class="num">5</span>) {
+  <span class="fn">console</span>.<span class="fn">log</span>(n);
+  n++;
+}</pre>
+        <button onclick="runWhile()">▶ Run while(n≤5)</button>
+        <div class="output" id="out-while">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>do...while</span><span style="color:var(--muted)">Runs at least once</span></div>
+      <div class="card-body">
+        <pre><span class="kw">let</span> x = <span class="num">10</span>;
+<span class="kw">do</span> {
+  <span class="fn">console</span>.<span class="fn">log</span>(x);
+  x++;
+} <span class="kw">while</span> (x < <span class="num">5</span>);</pre>
+        <button onclick="runDoWhile()">▶ Run (x starts at 10)</button>
+        <div class="output" id="out-do">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>for...of</span><span style="color:var(--success)">Arrays & Iterables</span></div>
+      <div class="card-body">
+        <pre><span class="kw">const</span> fruits = [<span class="str">"apple"</span>,<span class="str">"banana"</span>];
+<span class="kw">for</span> (<span class="kw">const</span> fruit <span class="kw">of</span> fruits) {
+  <span class="fn">console</span>.<span class="fn">log</span>(fruit);
+}</pre>
+        <button onclick="runForOf()">▶ Run for...of</button>
+        <div class="output" id="out-forof">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">break & continue</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>break — stop the loop</span></div>
+      <div class="card-body">
+        <pre><span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < <span class="num">10</span>; i++) {
+  <span class="kw">if</span> (i === <span class="num">5</span>) <span class="kw">break</span>;
+  <span class="fn">console</span>.<span class="fn">log</span>(i);
+}</pre>
+        <button onclick="runBreak()">▶ Run</button>
+        <div class="output" id="out-break">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>continue — skip iteration</span></div>
+      <div class="card-body">
+        <pre><span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < <span class="num">10</span>; i++) {
+  <span class="kw">if</span> (i % <span class="num">2</span> === <span class="num">0</span>) <span class="kw">continue</span>;
+  <span class="fn">console</span>.<span class="fn">log</span>(i); <span class="cmt">// odd only</span>
+}</pre>
+        <button onclick="runContinue()">▶ Run</button>
+        <div class="output" id="out-continue">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Multiplication Table Generator</p>
+  <div class="card-full">
+    <h3>Nested loops in action</h3>
+    <div style="display:flex;gap:.5rem;margin-bottom:.6rem;align-items:center;">
+      <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">Table of:</label>
+      <input id="table-n" type="number" value="5" min="1" max="12" style="width:70px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="runTable()">▶ Generate</button>
+    </div>
+    <div class="output" id="out-table">–</div>
+  </div>
+</div>
+
+<script>
+  function runFor() {
+    const n = parseInt(document.getElementById('for-n').value);
+    const results = [];
+    for (let i = 0; i < n; i++) results.push(i);
+    document.getElementById('out-for').textContent = `Iterations: [${results.join(', ')}]`;
+  }
+  function runWhile() {
+    const results = [];
+    let n = 1;
+    while (n <= 5) { results.push(n); n++; }
+    document.getElementById('out-while').textContent = `while (n<=5): [${results.join(', ')}]`;
+  }
+  function runDoWhile() {
+    let x = 10;
+    const results = [];
+    do { results.push(x); x++; } while (x < 5);
+    document.getElementById('out-do').textContent = `do...while (x<5) starting at x=10:\nRan once: [${results.join(', ')}]\n\n✔ do...while always executes at least once,\neven when the condition is already false!`;
+  }
+  function runForOf() {
+    const fruits = ["apple", "banana", "cherry"];
+    const results = [];
+    for (const fruit of fruits) results.push(fruit);
+    document.getElementById('out-forof').textContent =
+      `for...of fruits:\n${results.map((f,i)=>`  [${i}] "${f}"`).join('\n')}`;
+  }
+  function runBreak() {
+    const results = [];
+    for (let i = 0; i < 10; i++) {
+      if (i === 5) { results.push('BREAK at i=5'); break; }
+      results.push(i);
+    }
+    document.getElementById('out-break').textContent = results.join(', ');
+  }
+  function runContinue() {
+    const results = [];
+    for (let i = 0; i < 10; i++) {
+      if (i % 2 === 0) continue;
+      results.push(i);
+    }
+    document.getElementById('out-continue').textContent = `Odd numbers only: [${results.join(', ')}]`;
+  }
+  function runTable() {
+    const n = parseInt(document.getElementById('table-n').value);
+    const rows = [];
+    for (let i = 1; i <= 10; i++) {
+      rows.push(`${n} × ${String(i).padStart(2)} = ${String(n*i).padStart(3)}`);
+    }
+    document.getElementById('out-table').textContent = rows.join('\n');
+  }
+</script>
+</body>
+</html>

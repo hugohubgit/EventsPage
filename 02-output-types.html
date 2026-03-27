@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>02 — Output Types</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <span>JS NOTES</span>
+  <span class="topic-id">02 / 18 — OUTPUT TYPES</span>
+</nav>
+
+<div class="hero">
+  <p class="topic-label">Topic 02</p>
+  <h1><em>Output</em> Types</h1>
+  <p class="summary">
+    JavaScript has several ways to display or output data. Each method serves a different purpose:
+    from showing messages to users, to debugging in the browser console, to writing content
+    directly into the page.
+  </p>
+</div>
+
+<div class="section">
+  <p class="section-title">The 4 Main Output Methods</p>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-head"><span>console.log()</span><span style="color:var(--accent2)">Debug</span></div>
+      <div class="card-body">
+        <p class="card-desc">Prints to the browser's developer console. The most common tool for debugging. Press F12 to open it.</p>
+        <pre><span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Hello, console!"</span>);
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="num">42</span>);
+<span class="fn">console</span>.<span class="fn">log</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]);</pre>
+        <button onclick="runConsole()">▶ Run (check F12)</button>
+        <div class="output" id="out-console">Click to run — then open DevTools (F12)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>alert()</span><span style="color:var(--accent)">Popup</span></div>
+      <div class="card-body">
+        <p class="card-desc">Shows a popup dialog box with a message. Blocks the page until the user clicks OK. Use sparingly.</p>
+        <pre><span class="fn">alert</span>(<span class="str">"This is an alert!"</span>);</pre>
+        <button onclick="runAlert()">▶ Run alert()</button>
+        <div class="output" id="out-alert">Click to trigger an alert popup</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>document.write()</span><span style="color:#f04060">Rare</span></div>
+      <div class="card-body">
+        <p class="card-desc">Writes directly into the HTML document. If called after the page loads, it replaces the entire page. Mostly used for quick tests.</p>
+        <pre><span class="cmt">// Only safe during initial page load</span>
+<span class="fn">document</span>.<span class="fn">write</span>(<span class="str">"Hello!"</span>);</pre>
+        <button onclick="runDocWrite()">▶ Simulate document.write()</button>
+        <div class="output" id="out-docwrite">Click to run simulation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span>innerHTML</span><span style="color:var(--success)">Preferred</span></div>
+      <div class="card-body">
+        <p class="card-desc">Targets a specific HTML element and changes its content. The recommended way to update the page with JavaScript.</p>
+        <pre><span class="kw">const</span> el = <span class="fn">document</span>.<span class="fn">getElementById</span>(<span class="str">"box"</span>);
+el.<span class="fn">innerHTML</span> = <span class="str">"Updated!"</span>;</pre>
+        <button onclick="runInnerHTML()">▶ Update element</button>
+        <div class="output" id="out-inner">This text will be replaced...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Console Variants</p>
+  <div class="card-full">
+    <h3>Different console methods for different situations</h3>
+    <pre><span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"General info"</span>);       <span class="cmt">// standard message</span>
+<span class="fn">console</span>.<span class="fn">warn</span>(<span class="str">"Warning message"</span>);    <span class="cmt">// yellow warning</span>
+<span class="fn">console</span>.<span class="fn">error</span>(<span class="str">"Something broke!"</span>);  <span class="cmt">// red error</span>
+<span class="fn">console</span>.<span class="fn">table</span>([{<span class="fn">name</span>: <span class="str">"Ana"</span>, <span class="fn">age</span>: <span class="num">25</span>}]); <span class="cmt">// table view</span>
+<span class="fn">console</span>.<span class="fn">clear</span>();                   <span class="cmt">// clears the console</span></pre>
+    <button onclick="runConsoleVariants()">▶ Run all console variants (F12)</button>
+    <div class="output" id="out-variants">Open DevTools (F12) then click Run</div>
+  </div>
+</div>
+
+<script>
+  function runConsole() {
+    console.log("Hello, console!");
+    console.log(42);
+    console.log([1, 2, 3]);
+    document.getElementById('out-console').textContent = '✔ Logged to console!\nOpen DevTools (F12) → Console tab to see the output.';
+  }
+  function runAlert() {
+    const el = document.getElementById('out-alert');
+    alert("This is an alert!");
+    el.textContent = '✔ alert() was triggered!\nDid you see the popup dialog?';
+  }
+  function runDocWrite() {
+    document.getElementById('out-docwrite').textContent =
+      '✔ Simulated!\n\nActual document.write() would overwrite the whole page after load.\nInstead, we\'re using innerHTML here — which is safer.';
+  }
+  function runInnerHTML() {
+    const el = document.getElementById('out-inner');
+    el.innerHTML = '✔ innerHTML updated this element!\nTimestamp: ' + new Date().toLocaleTimeString();
+  }
+  function runConsoleVariants() {
+    console.log("General info");
+    console.warn("Warning message");
+    console.error("Something broke!");
+    console.table([{name: "Ana", age: 25}, {name: "Bob", age: 30}]);
+    document.getElementById('out-variants').textContent = '✔ All console variants sent!\nOpen DevTools (F12) → Console to see log, warn, error, and table.';
+  }
+</script>
+</body>
+</html>

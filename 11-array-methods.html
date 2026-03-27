@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>11 — Array Methods</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">11 / 18 — ARRAY METHODS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 11</p>
+  <h1>Array <em>Methods</em></h1>
+  <p class="summary">JavaScript arrays come with powerful built-in methods. The most important ones are map(), filter(), and reduce() — they transform arrays without mutating the original. Learning these is key to writing clean, modern JS.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Transformation Methods</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>.map()</span><span style="color:var(--success)">Returns new array</span></div>
+      <div class="card-body">
+        <p class="card-desc">Transforms every element. Same length as original.</p>
+        <pre><span class="kw">const</span> nums = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>];
+nums.<span class="fn">map</span>(n => n * <span class="num">2</span>);
+<span class="cmt">// [2, 4, 6, 8, 10]</span></pre>
+        <button onclick="runMap()">▶ Run .map()</button>
+        <div class="output" id="out-map">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>.filter()</span><span style="color:var(--success)">Returns new array</span></div>
+      <div class="card-body">
+        <p class="card-desc">Keeps only elements that pass a test. May be shorter.</p>
+        <pre><span class="kw">const</span> nums = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>];
+nums.<span class="fn">filter</span>(n => n % <span class="num">2</span> === <span class="num">0</span>);
+<span class="cmt">// [2, 4, 6]</span></pre>
+        <button onclick="runFilter()">▶ Run .filter()</button>
+        <div class="output" id="out-filter">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>.reduce()</span><span style="color:var(--accent)">Returns single value</span></div>
+      <div class="card-body">
+        <p class="card-desc">Accumulates all elements into a single result.</p>
+        <pre><span class="kw">const</span> nums = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>];
+nums.<span class="fn">reduce</span>((acc, n) =>
+  acc + n, <span class="num">0</span>);
+<span class="cmt">// 15</span></pre>
+        <button onclick="runReduce()">▶ Run .reduce()</button>
+        <div class="output" id="out-reduce">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Searching Methods</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>.find() / .findIndex()</span></div>
+      <div class="card-body">
+        <pre>users.<span class="fn">find</span>(u => u.age >= <span class="num">18</span>);
+<span class="cmt">// First matching element</span>
+users.<span class="fn">findIndex</span>(u => u.name === <span class="str">"Bob"</span>);
+<span class="cmt">// Index of first match</span></pre>
+        <button onclick="runFind()">▶ Run</button>
+        <div class="output" id="out-find">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>.some() / .every()</span></div>
+      <div class="card-body">
+        <pre>arr.<span class="fn">some</span>(n => n > <span class="num">3</span>);
+<span class="cmt">// true if at least one passes</span>
+arr.<span class="fn">every</span>(n => n > <span class="num">0</span>);
+<span class="cmt">// true if ALL pass</span></pre>
+        <button onclick="runSomeEvery()">▶ Run</button>
+        <div class="output" id="out-some">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Sort, Slice & Join</p>
+  <div class="card-full">
+    <pre><span class="kw">const</span> arr = [<span class="num">3</span>,<span class="num">1</span>,<span class="num">4</span>,<span class="num">1</span>,<span class="num">5</span>];
+[...arr].<span class="fn">sort</span>((a,b) => a-b) <span class="cmt">// [1,1,3,4,5] ascending</span>
+arr.<span class="fn">slice</span>(<span class="num">1</span>,<span class="num">3</span>)              <span class="cmt">// [1,4] (non-destructive)</span>
+arr.<span class="fn">join</span>(<span class="str">" - "</span>)             <span class="cmt">// "3 - 1 - 4 - 1 - 5"</span></pre>
+    <button onclick="runOther()">▶ Run all</button>
+    <div class="output" id="out-other">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Chain Methods</p>
+  <div class="card-full">
+    <h3>map + filter + reduce chained together</h3>
+    <pre><span class="kw">const</span> result = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>,<span class="num">7</span>,<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>]
+  .<span class="fn">filter</span>(n => n % <span class="num">2</span> === <span class="num">0</span>)  <span class="cmt">// keep evens: [2,4,6,8,10]</span>
+  .<span class="fn">map</span>(n => n * n)             <span class="cmt">// square them: [4,16,36,64,100]</span>
+  .<span class="fn">reduce</span>((acc, n) => acc+n, <span class="num">0</span>); <span class="cmt">// sum: 220</span></pre>
+    <button onclick="runChain()">▶ Run chain</button>
+    <div class="output" id="out-chain">–</div>
+  </div>
+</div>
+
+<script>
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const users = [
+    { name: "Ana", age: 25, active: true },
+    { name: "Bob", age: 17, active: false },
+    { name: "Carla", age: 32, active: true },
+  ];
+
+  function runMap() {
+    const doubled = nums.slice(0,5).map(n => n * 2);
+    const names = users.map(u => u.name);
+    document.getElementById('out-map').textContent =
+      `[1,2,3,4,5].map(n => n*2) → [${doubled}]\nusers.map(u => u.name)    → [${names.map(n=>`"${n}"`)}]`;
+  }
+  function runFilter() {
+    const evens = nums.filter(n => n % 2 === 0);
+    const adults = users.filter(u => u.age >= 18).map(u => u.name);
+    document.getElementById('out-filter').textContent =
+      `nums.filter(n => n%2===0) → [${evens}]\nusers.filter(u => u.age>=18) → [${adults.map(n=>`"${n}"`)}]`;
+  }
+  function runReduce() {
+    const sum = nums.reduce((acc, n) => acc + n, 0);
+    const totalAge = users.reduce((acc, u) => acc + u.age, 0);
+    document.getElementById('out-reduce').textContent =
+      `nums.reduce(sum, 0) → ${sum}\nusers.reduce(totalAge, 0) → ${totalAge}`;
+  }
+  function runFind() {
+    const firstAdult = users.find(u => u.age >= 18);
+    const bobIndex = users.findIndex(u => u.name === "Bob");
+    document.getElementById('out-find').textContent =
+      `find(age>=18) → { name: "${firstAdult.name}", age: ${firstAdult.age} }\nfindIndex(name="Bob") → ${bobIndex}`;
+  }
+  function runSomeEvery() {
+    document.getElementById('out-some').textContent =
+      `nums.some(n => n > 9)  → ${nums.some(n => n > 9)}\nnums.some(n => n > 99) → ${nums.some(n => n > 99)}\nnums.every(n => n > 0) → ${nums.every(n => n > 0)}\nnums.every(n => n > 5) → ${nums.every(n => n > 5)}`;
+  }
+  function runOther() {
+    const arr = [3,1,4,1,5];
+    const sorted = [...arr].sort((a,b) => a-b);
+    const desc = [...arr].sort((a,b) => b-a);
+    document.getElementById('out-other').textContent =
+      `Original: [${arr}]\nAscending sort:  [${sorted}]\nDescending sort: [${desc}]\nslice(1,3): [${arr.slice(1,3)}]\njoin(" - "): "${arr.join(' - ')}"`;
+  }
+  function runChain() {
+    const steps = {
+      start: nums,
+      filtered: nums.filter(n => n % 2 === 0),
+      mapped: nums.filter(n => n % 2 === 0).map(n => n * n),
+      result: nums.filter(n => n % 2 === 0).map(n => n * n).reduce((a,n) => a+n, 0),
+    };
+    document.getElementById('out-chain').textContent =
+      `Start:   [${steps.start}]\nFilter evens: [${steps.filtered}]\nSquare each:  [${steps.mapped}]\nSum all:      ${steps.result}`;
+  }
+</script>
+</body>
+</html>

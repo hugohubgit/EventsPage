@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>15 — setTimeout & setInterval</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">15 / 18 — SETTIMEOUT & SETINTERVAL</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 15</p>
+  <h1><em>setTimeout</em> &amp; setInterval</h1>
+  <p class="summary">JavaScript is single-threaded but can schedule code to run later. setTimeout runs a function once after a delay. setInterval repeats a function on a schedule. Both can be cancelled with clearTimeout / clearInterval.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">setTimeout — run once after delay</p>
+  <div class="card-full">
+    <pre><span class="kw">const</span> id = <span class="fn">setTimeout</span>(() => {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Runs after 2 seconds"</span>);
+}, <span class="num">2000</span>); <span class="cmt">// delay in milliseconds</span>
+
+<span class="fn">clearTimeout</span>(id); <span class="cmt">// cancels before it runs</span></pre>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;align-items:center;">
+      <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">Delay (ms):</label>
+      <input id="delay-in" type="number" value="2000" min="100" max="10000" step="100" style="width:90px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="runTimeout()">▶ Start timeout</button>
+      <button class="secondary" onclick="cancelTimeout()">✖ Cancel</button>
+    </div>
+    <div class="output" id="out-timeout">Click "Start timeout" to schedule a delayed message</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">setInterval — repeat on a schedule</p>
+  <div class="card-full">
+    <pre><span class="kw">const</span> id = <span class="fn">setInterval</span>(() => {
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Tick!"</span>);
+}, <span class="num">1000</span>); <span class="cmt">// every 1 second</span>
+
+<span class="fn">clearInterval</span>(id); <span class="cmt">// stops the interval</span></pre>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;">
+      <button onclick="startInterval()">▶ Start interval</button>
+      <button class="secondary" onclick="stopInterval()">■ Stop</button>
+    </div>
+    <div class="output" id="out-interval">Click "Start interval" to begin ticking...</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Live Countdown Timer</p>
+  <div class="card-full">
+    <h3>setInterval in a real-world use case</h3>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;align-items:center;">
+      <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">Seconds:</label>
+      <input id="countdown-n" type="number" value="10" min="1" max="60" style="width:70px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="startCountdown()">▶ Start countdown</button>
+      <button class="secondary" onclick="stopCountdown()">■ Reset</button>
+    </div>
+    <div class="output" id="out-countdown">Set a duration and click Start</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">setTimeout with 0ms</p>
+  <div class="card-full">
+    <h3>Even 0ms runs AFTER synchronous code</h3>
+    <pre><span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"1 - sync"</span>);
+<span class="fn">setTimeout</span>(() => <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"3 - async"</span>), <span class="num">0</span>);
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"2 - sync"</span>);
+<span class="cmt">// Output: 1 → 2 → 3</span></pre>
+    <button onclick="runZeroMs()">▶ Run order demo</button>
+    <div class="output" id="out-zero">–</div>
+  </div>
+</div>
+
+<script>
+  let timeoutId = null;
+  let intervalId = null;
+  let countdownId = null;
+
+  function runTimeout() {
+    if (timeoutId) clearTimeout(timeoutId);
+    const delay = parseInt(document.getElementById('delay-in').value);
+    const out = document.getElementById('out-timeout');
+    out.textContent = `⏳ Waiting ${delay}ms...`;
+    timeoutId = setTimeout(() => {
+      out.textContent = `✔ Message delivered after ${delay}ms!\nTimestamp: ${new Date().toLocaleTimeString()}`;
+    }, delay);
+  }
+  function cancelTimeout() {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      document.getElementById('out-timeout').textContent = '✖ Timeout cancelled before it ran.';
+    }
+  }
+
+  let tickCount = 0;
+  function startInterval() {
+    if (intervalId) return;
+    tickCount = 0;
+    intervalId = setInterval(() => {
+      tickCount++;
+      document.getElementById('out-interval').textContent =
+        `Tick #${tickCount} — ${new Date().toLocaleTimeString()}\n(interval running every 1 second)`;
+    }, 1000);
+  }
+  function stopInterval() {
+    clearInterval(intervalId);
+    intervalId = null;
+    document.getElementById('out-interval').textContent =
+      `■ Interval stopped after ${tickCount} tick(s).`;
+    tickCount = 0;
+  }
+
+  function startCountdown() {
+    stopCountdown();
+    let remaining = parseInt(document.getElementById('countdown-n').value);
+    const out = document.getElementById('out-countdown');
+    out.textContent = `⏱ ${remaining}s remaining...`;
+    countdownId = setInterval(() => {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(countdownId);
+        countdownId = null;
+        out.textContent = '🎉 Time\'s up!';
+      } else {
+        out.textContent = `⏱ ${remaining}s remaining...`;
+      }
+    }, 1000);
+  }
+  function stopCountdown() {
+    if (countdownId) { clearInterval(countdownId); countdownId = null; }
+    document.getElementById('out-countdown').textContent = 'Set a duration and click Start';
+  }
+
+  function runZeroMs() {
+    const log = [];
+    log.push("1 — synchronous (before setTimeout)");
+    setTimeout(() => {
+      log.push("3 — async callback (setTimeout 0ms)");
+      document.getElementById('out-zero').textContent = log.join('\n');
+    }, 0);
+    log.push("2 — synchronous (after setTimeout call, before callback)");
+    document.getElementById('out-zero').textContent = log.join('\n') + '\n(waiting for callback...)';
+  }
+</script>
+</body>
+</html>

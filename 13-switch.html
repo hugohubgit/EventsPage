@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>13 — Switch</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">13 / 18 — SWITCH</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 13</p>
+  <h1><em>Switch</em></h1>
+  <p class="summary">The switch statement compares one value against multiple cases. It's a cleaner alternative to many if/else if chains when checking the same variable. Always use break to stop fall-through, or return inside a function.</p>
+</div>
+
+<div class="section">
+  <p class="section-title">Basic Switch</p>
+  <div class="card-full">
+    <pre><span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="str">"Monday"</span>:  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Start of week"</span>); <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="str">"Friday"</span>:  <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Almost weekend"</span>); <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="str">"Saturday"</span>:
+  <span class="kw">case</span> <span class="str">"Sunday"</span>:   <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Weekend!"</span>); <span class="kw">break</span>;
+  <span class="kw">default</span>:       <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"Regular day"</span>);
+}</pre>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;">
+      <select id="day-sel" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem .8rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select>
+      <button onclick="runDay()">▶ Check day</button>
+    </div>
+    <div class="output" id="out-day">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Fall-Through (no break)</p>
+  <div class="card-full">
+    <h3>Without break, execution continues to next case</h3>
+    <pre><span class="kw">switch</span> (num) {
+  <span class="kw">case</span> <span class="num">1</span>: <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"one"</span>);   <span class="cmt">// no break!</span>
+  <span class="kw">case</span> <span class="num">2</span>: <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"two"</span>);   <span class="cmt">// no break!</span>
+  <span class="kw">case</span> <span class="num">3</span>: <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"three"</span>); <span class="kw">break</span>;
+}</pre>
+    <div style="display:flex;gap:.5rem;margin-bottom:.6rem;">
+      <input id="num-in" type="number" value="2" min="1" max="4" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.45rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.78rem;">
+      <button onclick="runFallThrough()">▶ Test fall-through</button>
+    </div>
+    <div class="output" id="out-fall">–</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Switch as a function</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>Traffic Light</span></div>
+      <div class="card-body">
+        <pre><span class="kw">function</span> <span class="fn">getAction</span>(light) {
+  <span class="kw">switch</span> (light) {
+    <span class="kw">case</span> <span class="str">"red"</span>:    <span class="kw">return</span> <span class="str">"Stop"</span>;
+    <span class="kw">case</span> <span class="str">"yellow"</span>: <span class="kw">return</span> <span class="str">"Slow"</span>;
+    <span class="kw">case</span> <span class="str">"green"</span>:  <span class="kw">return</span> <span class="str">"Go"</span>;
+    <span class="kw">default</span>: <span class="kw">return</span> <span class="str">"Unknown"</span>;
+  }
+}</pre>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;">
+          <button onclick="runLight('red')" style="background:#f04060">🔴 Red</button>
+          <button onclick="runLight('yellow')" style="background:#f5c542;color:#111">🟡 Yellow</button>
+          <button onclick="runLight('green')" style="background:#4ade80;color:#111">🟢 Green</button>
+        </div>
+        <div class="output" id="out-light">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>HTTP Status Code</span></div>
+      <div class="card-body">
+        <pre><span class="kw">function</span> <span class="fn">getStatus</span>(code) {
+  <span class="kw">switch</span> (code) {
+    <span class="kw">case</span> <span class="num">200</span>: <span class="kw">return</span> <span class="str">"OK"</span>;
+    <span class="kw">case</span> <span class="num">404</span>: <span class="kw">return</span> <span class="str">"Not Found"</span>;
+    <span class="kw">case</span> <span class="num">500</span>: <span class="kw">return</span> <span class="str">"Server Error"</span>;
+    <span class="kw">default</span>:  <span class="kw">return</span> <span class="str">"Unknown"</span>;
+  }
+}</pre>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;">
+          <button onclick="runStatus(200)">200</button>
+          <button onclick="runStatus(404)">404</button>
+          <button onclick="runStatus(500)">500</button>
+          <button onclick="runStatus(302)">302</button>
+        </div>
+        <div class="output" id="out-status">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function runDay() {
+    const day = document.getElementById('day-sel').value;
+    let msg;
+    switch (day) {
+      case "Monday": msg = "Start of the work week 💼"; break;
+      case "Friday": msg = "Almost the weekend! 🎉"; break;
+      case "Saturday": case "Sunday": msg = "It's the weekend! 🏖"; break;
+      default: msg = "Just a regular weekday";
+    }
+    document.getElementById('out-day').textContent = `day = "${day}"\n→ ${msg}`;
+  }
+  function runFallThrough() {
+    const num = parseInt(document.getElementById('num-in').value);
+    const log = [];
+    switch (num) {
+      case 1: log.push("matched case 1 → 'one' (no break, falls through!)");
+      case 2: log.push("matched case 2 → 'two' (no break, falls through!)");
+      case 3: log.push("matched case 3 → 'three'"); break;
+      case 4: log.push("matched case 4 → 'four' (has break)"); break;
+      default: log.push("no match → default");
+    }
+    document.getElementById('out-fall').textContent = `num = ${num}\n\nExecution log:\n${log.join('\n')}`;
+  }
+  function runLight(color) {
+    const actions = { red: "STOP 🛑", yellow: "SLOW DOWN ⚠️", green: "GO ✅" };
+    document.getElementById('out-light').textContent = `Light: "${color}"\nAction: ${actions[color]}`;
+  }
+  function runStatus(code) {
+    let status;
+    switch (code) {
+      case 200: status = "OK ✔"; break;
+      case 201: status = "Created"; break;
+      case 404: status = "Not Found ✖"; break;
+      case 500: status = "Internal Server Error"; break;
+      default: status = "Unknown status code";
+    }
+    document.getElementById('out-status').textContent = `HTTP ${code} → ${status}`;
+  }
+</script>
+</body>
+</html>

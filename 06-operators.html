@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>06 — Operators</title><link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">06 / 18 — OPERATORS</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 06</p>
+  <h1>JS <em>Operators</em></h1>
+  <p class="summary">Operators perform operations on values (operands). JavaScript has arithmetic, assignment, comparison, logical, ternary, and more. Knowing the difference between == and === is essential.</p>
+</div>
+<div class="section">
+  <p class="section-title">Arithmetic Operators</p>
+  <div class="card-full">
+    <pre><span class="num">10</span> + <span class="num">3</span>  = 13  | <span class="num">10</span> - <span class="num">3</span>  = 7  | <span class="num">10</span> * <span class="num">3</span> = 30
+<span class="num">10</span> / <span class="num">3</span>  = 3.33 | <span class="num">10</span> % <span class="num">3</span>  = 1  | <span class="num">10</span> ** <span class="num">3</span> = 1000</pre>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.5rem;">
+      <input id="n1" type="number" value="10" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.4rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.8rem;">
+      <input id="n2" type="number" value="3" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.4rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.8rem;">
+      <button onclick="runArith()">▶ Calculate</button>
+    </div>
+    <div class="output" id="out-arith">–</div>
+  </div>
+</div>
+<div class="section">
+  <p class="section-title">Comparison Operators</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>== vs ===</span><span style="color:#f04060">Important!</span></div>
+      <div class="card-body">
+        <p class="card-desc">== coerces types. === checks type AND value. Always use ===.</p>
+        <pre><span class="num">5</span> ==  <span class="str">"5"</span>  <span class="cmt">// true  (coercion)</span>
+<span class="num">5</span> === <span class="str">"5"</span>  <span class="cmt">// false (strict) ✔</span>
+<span class="num">0</span> ==  <span class="kw">false</span> <span class="cmt">// true  (coercion)</span>
+<span class="num">0</span> === <span class="kw">false</span> <span class="cmt">// false (strict) ✔</span></pre>
+        <button onclick="runComparison()">▶ Run</button>
+        <div class="output" id="out-comp">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Logical Operators</span></div>
+      <div class="card-body">
+        <p class="card-desc">&& (AND), || (OR), ! (NOT), ?? (nullish coalescing)</p>
+        <pre><span class="kw">true</span>  && <span class="kw">true</span>   <span class="cmt">// true</span>
+<span class="kw">false</span> || <span class="kw">true</span>   <span class="cmt">// true</span>
+!<span class="kw">true</span>            <span class="cmt">// false</span>
+<span class="kw">null</span> ?? <span class="str">"Guest"</span> <span class="cmt">// "Guest"</span>
+<span class="num">0</span>    ?? <span class="str">"Guest"</span> <span class="cmt">// 0</span></pre>
+        <button onclick="runLogical()">▶ Run</button>
+        <div class="output" id="out-logic">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section">
+  <p class="section-title">Ternary Operator</p>
+  <div class="card-full">
+    <h3>condition ? valueIfTrue : valueIfFalse</h3>
+    <pre><span class="kw">const</span> score = <span class="num">75</span>;
+<span class="kw">const</span> grade = score >= <span class="num">60</span> ? <span class="str">"Pass"</span> : <span class="str">"Fail"</span>;</pre>
+    <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.5rem;">
+      <label style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted)">Score:</label>
+      <input id="score-in" type="number" value="75" style="width:80px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.4rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.8rem;">
+      <button onclick="runTernary()">▶ Evaluate</button>
+    </div>
+    <div class="output" id="out-tern">–</div>
+  </div>
+</div>
+<script>
+  function runArith() {
+    const a = parseFloat(document.getElementById('n1').value);
+    const b = parseFloat(document.getElementById('n2').value);
+    document.getElementById('out-arith').textContent =
+      `${a} + ${b} = ${a+b}\n${a} - ${b} = ${a-b}\n${a} * ${b} = ${a*b}\n${a} / ${b} = ${(a/b).toFixed(4)}\n${a} % ${b} = ${a%b}\n${a} ** ${b} = ${a**b}`;
+  }
+  function runComparison() {
+    document.getElementById('out-comp').textContent =
+      `5 == "5"  → ${5 == "5"}  (loose — type coercion)\n5 === "5" → ${5 === "5"} (strict — use this!)\n0 == false → ${0 == false}\n0 === false → ${0 === false}\nnull == undefined → ${null == undefined}\nnull === undefined → ${null === undefined}`;
+  }
+  function runLogical() {
+    const name = null;
+    document.getElementById('out-logic').textContent =
+      `true && true → ${true && true}\ntrue && false → ${true && false}\nfalse || true → ${false || true}\n!true → ${!true}\nnull ?? "Guest" → ${null ?? "Guest"}\n0 ?? "Guest" → ${0 ?? "Guest"} (0 is not null/undefined)`;
+  }
+  function runTernary() {
+    const score = parseInt(document.getElementById('score-in').value);
+    const grade = score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : "F";
+    const result = score >= 60 ? "Pass ✔" : "Fail ✖";
+    document.getElementById('out-tern').textContent =
+      `Score: ${score}\nPass/Fail: ${result}\nLetter grade: ${grade}`;
+  }
+</script>
+</body>
+</html>

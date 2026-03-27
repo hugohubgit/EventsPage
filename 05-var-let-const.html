@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>05 — var, let & const</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav><span>JS NOTES</span><span class="topic-id">05 / 18 — VAR, LET & CONST</span></nav>
+<div class="hero">
+  <p class="topic-label">Topic 05</p>
+  <h1><em>var</em>, let &amp; const</h1>
+  <p class="summary">JavaScript has three keywords to declare variables. <strong>var</strong> is the old way — function-scoped and hoisted. <strong>let</strong> is block-scoped and reassignable. <strong>const</strong> is block-scoped and cannot be reassigned. Prefer const by default, use let when you need to reassign, and avoid var.</p>
+</div>
+<div class="section">
+  <p class="section-title">Side-by-side comparison</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-head"><span>var</span><span style="color:#f04060">Legacy</span></div>
+      <div class="card-body">
+        <p class="card-desc">Function-scoped. Hoisted to top of function. Can be re-declared. Avoid in modern JS.</p>
+        <pre><span class="kw">var</span> city = <span class="str">"São Paulo"</span>;
+<span class="kw">var</span> city = <span class="str">"Rio"</span>; <span class="cmt">// re-declare: OK (bad!)</span>
+city = <span class="str">"Brasília"</span>;  <span class="cmt">// reassign: OK</span>
+<span class="fn">console</span>.<span class="fn">log</span>(city);</pre>
+        <button onclick="runVar()">▶ Run</button>
+        <div class="output" id="out-var">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>let</span><span style="color:var(--accent)">Modern</span></div>
+      <div class="card-body">
+        <p class="card-desc">Block-scoped. Cannot be re-declared in same scope. Can be reassigned. Use for counters, loops.</p>
+        <pre><span class="kw">let</span> score = <span class="num">0</span>;
+score = <span class="num">10</span>; <span class="cmt">// reassign: OK ✔</span>
+<span class="cmt">// let score = 5; // ✖ SyntaxError</span>
+<span class="fn">console</span>.<span class="fn">log</span>(score);</pre>
+        <button onclick="runLet()">▶ Run</button>
+        <div class="output" id="out-let">–</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>const</span><span style="color:var(--success)">Preferred</span></div>
+      <div class="card-body">
+        <p class="card-desc">Block-scoped. Cannot be reassigned or re-declared. Must be initialized on declaration. Use by default.</p>
+        <pre><span class="kw">const</span> PI = <span class="num">3.14159</span>;
+<span class="cmt">// PI = 3; // ✖ TypeError</span>
+<span class="fn">console</span>.<span class="fn">log</span>(PI);</pre>
+        <button onclick="runConst()">▶ Run</button>
+        <div class="output" id="out-const">–</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="section">
+  <p class="section-title">Scope demo</p>
+  <div class="card-full">
+    <h3>var leaks out of blocks. let/const don't.</h3>
+    <pre><span class="kw">if</span> (<span class="kw">true</span>) {
+  <span class="kw">var</span>   v = <span class="str">"I escape the block!"</span>;
+  <span class="kw">let</span>   l = <span class="str">"I stay inside"</span>;
+  <span class="kw">const</span> c = <span class="str">"I stay inside too"</span>;
+}
+<span class="fn">console</span>.<span class="fn">log</span>(v); <span class="cmt">// ✔ "I escape the block!"</span>
+<span class="fn">console</span>.<span class="fn">log</span>(l); <span class="cmt">// ✖ ReferenceError</span>
+<span class="fn">console</span>.<span class="fn">log</span>(c); <span class="cmt">// ✖ ReferenceError</span></pre>
+    <button onclick="runScope()">▶ Run scope demo</button>
+    <div class="output" id="out-scope">–</div>
+  </div>
+</div>
+<div class="section">
+  <p class="section-title">const with objects & arrays</p>
+  <div class="card-full">
+    <h3>const prevents reassignment, not mutation</h3>
+    <pre><span class="kw">const</span> user = { name: <span class="str">"Ana"</span>, age: <span class="num">25</span> };
+user.age = <span class="num">26</span>; <span class="cmt">// ✔ mutation is OK</span>
+<span class="cmt">// user = {}; // ✖ TypeError — can't reassign</span>
+
+<span class="kw">const</span> nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];
+nums.<span class="fn">push</span>(<span class="num">4</span>); <span class="cmt">// ✔ OK</span>
+<span class="cmt">// nums = []; // ✖ TypeError</span></pre>
+    <button onclick="runConstObj()">▶ Run</button>
+    <div class="output" id="out-cobj">–</div>
+  </div>
+</div>
+<script>
+  function runVar() {
+    var city = "São Paulo";
+    var city = "Rio";
+    city = "Brasília";
+    document.getElementById('out-var').textContent = 'city = "' + city + '"\n(re-declared and reassigned — var allows both)';
+  }
+  function runLet() {
+    let score = 0;
+    score = 10;
+    document.getElementById('out-let').textContent = 'score started at 0, reassigned to: ' + score;
+  }
+  function runConst() {
+    const PI = 3.14159;
+    try { eval('PI = 3'); } catch(e) {}
+    document.getElementById('out-const').textContent = 'PI = ' + PI + '\nTrying to reassign throws: TypeError: Assignment to constant variable.';
+  }
+  function runScope() {
+    if (true) { var v = "I escape the block!"; }
+    document.getElementById('out-scope').textContent =
+      'var (outside block): "' + v + '"\nlet (outside block): ReferenceError — not defined\nconst (outside block): ReferenceError — not defined\n\n✔ Use let/const to avoid scope leaks!';
+  }
+  function runConstObj() {
+    const user = { name: "Ana", age: 25 };
+    user.age = 26;
+    const nums = [1, 2, 3];
+    nums.push(4);
+    document.getElementById('out-cobj').textContent =
+      'user after mutation: { name: "' + user.name + '", age: ' + user.age + ' }\nnums after push: [' + nums + ']\n\nconst prevents REASSIGNMENT, not MUTATION.';
+  }
+</script>
+</body>
+</html>
